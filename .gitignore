@@ -1,0 +1,11 @@
+node_modules/
+.local/
+dist/
+artifacts/
+.tmp/
+*.log
+.env*
+.DS_Store
+Thumbs.db
+playwright-report/
+test-results/

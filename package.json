@@ -1,0 +1,35 @@
+{
+  "name": "tulip-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "团团放送局 · 双熊客厅与郁金香跑操的本地互动直播台",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs --open",
+    "serve": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node tools/check.mjs",
+    "test:browser": "node tools/browser.mjs",
+    "test:load": "node tools/load.mjs",
+    "test:visual": "node tools/visual.mjs",
+    "test:perf": "node tools/perf.mjs",
+    "test:soak": "node tools/soak.mjs",
+    "demo": "node tools/showcase.mjs",
+    "format": "prettier --write public/*.html public/*.css public/js/*.js src/*.mjs tools/*.mjs tests/*.mjs server.mjs",
+    "evaluate": "node tools/evaluate.mjs",
+    "package": "node tools/package.mjs",
+    "test:package": "node tools/package-smoke.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.1",
+    "fflate": "0.8.4",
+    "lucide-static": "1.8.0",
+    "pixelmatch": "7.2.0",
+    "playwright-core": "1.62.1",
+    "pngjs": "7.0.0",
+    "prettier": "3.6.2"
+  }
+}

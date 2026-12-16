@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "node": "v22.17.1",
+  "fingerprint": "67f3c75783bd76aea22b042a3e4033658016a34c757f93c7fe5dc69de12fcbcb",
+  "checked": "2026-12-16T11:06:03.544Z",
+  "soakSeconds": 1800,
+  "soakEnd": "2026-12-16T11:36:55.588Z",
+  "retentionEnd": "2026-12-16T11:06:31.958Z"
+}

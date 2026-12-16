@@ -1,0 +1,24 @@
+{
+  "fingerprint": "dd510666ae1e179e90dd69f0eee40940f0c09a0262526eb7cede4d3ce9163f6a",
+  "node": "v22.17.1",
+  "messagesPerView": 80,
+  "success": false,
+  "browser": "158.0.4370.45",
+  "log": {
+    "rows": 50,
+    "added": 4000,
+    "removed": 4000,
+    "focused": null,
+    "elapsedMs": 3666
+  },
+  "people": {
+    "rows": 72,
+    "added": 5760,
+    "removed": 5760,
+    "focused": false,
+    "elapsedMs": 2795
+  },
+  "reordered": true,
+  "reset": true,
+  "completed": "2026-12-16T11:01:26.969Z"
+}

@@ -1,0 +1,832 @@
+{
+  "start": "2026-12-16T10:55:10.725Z",
+  "fingerprint": "dd510666ae1e179e90dd69f0eee40940f0c09a0262526eb7cede4d3ce9163f6a",
+  "node": "v22.17.1",
+  "platform": "win32 x64",
+  "version": "1.0.0",
+  "checks": [
+    {
+      "group": "工程",
+      "name": "脚本与静态资源",
+      "pass": true,
+      "value": "52 个模块",
+      "requirement": "全部可解析，引用有效"
+    },
+    {
+      "group": "工程",
+      "name": "交付运行依赖",
+      "pass": true,
+      "value": "0",
+      "requirement": "无外部运行依赖"
+    },
+    {
+      "group": "功能",
+      "name": "规则、接口、几何、音频及录像测试",
+      "pass": true,
+      "value": "34 / 34",
+      "requirement": "至少 30 项，全部通过"
+    },
+    {
+      "group": "功能",
+      "name": "合成音乐时长、峰值与不重复性",
+      "pass": true,
+      "value": "12 首",
+      "requirement": "12 首均通过波形检查"
+    },
+    {
+      "group": "浏览器",
+      "name": "控制台、采集页与观众端",
+      "pass": true,
+      "value": "15 个流程",
+      "requirement": "至少 15 个，全部通过"
+    },
+    {
+      "group": "浏览器",
+      "name": "服务恢复后三窗口自动重连",
+      "pass": true,
+      "value": "1341 ms",
+      "requirement": "无需刷新，13.5 秒内重新连上"
+    },
+    {
+      "group": "浏览器",
+      "name": "纯净画面录像与音轨",
+      "pass": true,
+      "value": "1080 × 1920 · 5.19 s",
+      "requirement": "解码成功，包含非静音音轨"
+    },
+    {
+      "group": "浏览器",
+      "name": "多尺寸布局",
+      "pass": true,
+      "value": "7 种",
+      "requirement": "横向溢出与面板裁剪均为 0"
+    },
+    {
+      "group": "浏览器",
+      "name": "自动无障碍规则",
+      "pass": true,
+      "value": "0 处违规",
+      "requirement": "axe 规则违规为 0"
+    },
+    {
+      "group": "浏览器",
+      "name": "外网请求与未处理异常",
+      "pass": true,
+      "value": "0 / 0",
+      "requirement": "均为 0"
+    },
+    {
+      "group": "画面",
+      "name": "参考图布局",
+      "pass": true,
+      "value": "18 / 18",
+      "requirement": "18 处文字中心，横纵偏差各不超过 6%"
+    },
+    {
+      "group": "画面",
+      "name": "参考图配色",
+      "pass": true,
+      "value": "6 / 6",
+      "requirement": "6 个区域，RGB 最大单通道差不超过 50"
+    },
+    {
+      "group": "画面",
+      "name": "固定帧回归",
+      "pass": true,
+      "value": "4 / 4",
+      "requirement": "4 帧与本项目基准的差异像素占比不超过 7%"
+    },
+    {
+      "group": "画面",
+      "name": "姓名牌",
+      "pass": true,
+      "value": "2 / 2",
+      "requirement": "客厅 9 名，跑操 33 名，均可定位"
+    },
+    {
+      "group": "画面",
+      "name": "可见运动",
+      "pass": true,
+      "value": "2 / 2",
+      "requirement": "跳舞、跑操两组帧差在 0.1% 至 35%"
+    },
+    {
+      "group": "画面",
+      "name": "弹幕与昵称保护",
+      "pass": true,
+      "value": "6 / 6",
+      "requirement": "普通弹幕、隐藏昵称及跑操补充提示均符合状态"
+    },
+    {
+      "group": "负载",
+      "name": "并发消息处理",
+      "pass": true,
+      "value": "1392 / 1392",
+      "requirement": "12 并发，含 120 次重发，零重复计数"
+    },
+    {
+      "group": "负载",
+      "name": "模拟时钟长轮次",
+      "pass": true,
+      "value": "1000 场 · 0 次异常",
+      "requirement": "1,000 场按时结束，缓存不超限"
+    },
+    {
+      "group": "性能",
+      "name": "33 人跑操平均绘制帧率",
+      "pass": true,
+      "value": "59.6 FPS",
+      "requirement": "≥ 24 FPS"
+    },
+    {
+      "group": "性能",
+      "name": "33 人跑操中位绘制帧率",
+      "pass": true,
+      "value": "59.88 FPS",
+      "requirement": "≥ 24 FPS"
+    },
+    {
+      "group": "性能",
+      "name": "指令至画面更新 P95",
+      "pass": true,
+      "value": "67.6 ms",
+      "requirement": "40 次，低于 250 ms"
+    },
+    {
+      "group": "性能",
+      "name": "同开控制台和 33 人采集页",
+      "pass": true,
+      "value": "60.04 FPS",
+      "requirement": "平均 ≥ 20 FPS，脚本错误为 0"
+    }
+  ],
+  "problems": [],
+  "static": {
+    "files": 62,
+    "modules": 52,
+    "runtimeDependencies": 0,
+    "gifts": 12,
+    "songs": 12
+  },
+  "unit": {
+    "ok": 34,
+    "total": 34,
+    "names": [
+      "同名可入队，重复加入不重复生成，按 ID 改名",
+      "幂等重试，消息 ID 冲突被拒绝",
+      "点赞计数独立，一次越过阈值只开一轮，结束 6 秒后回到客厅",
+      "暂停不吃剩余时间，改时长与圈数仅影响下一轮",
+      "礼物自动入场、造型变换与前排身份保留",
+      "每种礼物均触发具名动作和可见日志，香蕉皮绑定下一个队员",
+      "挂衣架、减时、倒计时到点与重复解救",
+      "按歌名校验、扣票和入队是一次操作，错误时保留票据",
+      "待播上限、失败不扣票、按稳定 key 移除及插播",
+      "独立音乐暂停、恢复、跨曲快进和曲终",
+      "自由点歌、弹幕互动与未知评论不触发指令",
+      "拒绝非法输入且不污染状态",
+      "72 人上限、事件缓存和日志均有边界",
+      "自动演示按确定时序触发并完整回场，清场保留偏好",
+      "同曲目多人排队时按条目置顶，点歌人、票与原播放进度不变",
+      "操场衣架挑战减时后按时收起，切场不遗留挑战",
+      "演示中途改名不会被已排定的模拟动作覆盖",
+      "普通弹幕默认不上屏，文字不能伪装成系统提示",
+      "跑道闭合，内外三道在直道与弯道等弧长前进",
+      "满场 72 人全圈采样 600 帧，名牌不相交且避开邻近角色主体",
+      "循环到每位观众，并优先展示刚互动的观众",
+      "从其他工作目录启动仍能找到画面，重复启动识别已有场次并保留互动",
+      "默认端口被其他本机服务占用时另选空闲端口，不影响原服务",
+      "无效启动端口返回非零退出码和可操作的提示",
+      "仅补写浏览器无时长 WebM 的时长，保留媒体数据且二次写入无副作用",
+      "未识别容器格式和有 SeekHead 索引的录像原样返回",
+      "12 首内置曲目各有完整波形，时长、首尾淡化、有效音量与峰值合格",
+      "页面可独立打开，静态资源仅限 public 目录，响应拒绝外站嵌套",
+      "拒绝其他站点、无效参数和过大请求体",
+      "SSE 新连接获得完整状态，写入后所有窗口读到相同版本，重连恢复",
+      "导入真实音频、限制重复内容，支持 Range 与跨重启保留",
+      "拒绝伪音频和越界扩展名，损坏的本地配置有回退",
+      "有效偏好跨重启持久化，无效设置和重试冲突不会覆盖偏好",
+      "固定种子 4,000 次混合事件，密集刷新与稀疏刷新得到相同的时序、回执和最终状态"
+    ]
+  },
+  "music": [
+    {
+      "title": "郁金香跑操",
+      "durationMs": 61935,
+      "rms": 0.1493,
+      "peak": 0.6131
+    },
+    {
+      "title": "午后阳台",
+      "durationMs": 87273,
+      "rms": 0.1302,
+      "peak": 0.5506
+    },
+    {
+      "title": "一口云朵",
+      "durationMs": 73846,
+      "rms": 0.1347,
+      "peak": 0.5892
+    },
+    {
+      "title": "橘子汽水",
+      "durationMs": 66207,
+      "rms": 0.1426,
+      "peak": 0.6264
+    },
+    {
+      "title": "双熊摇摆",
+      "durationMs": 69818,
+      "rms": 0.1372,
+      "peak": 0.6264
+    },
+    {
+      "title": "草莓蛋糕",
+      "durationMs": 76800,
+      "rms": 0.133,
+      "peak": 0.5923
+    },
+    {
+      "title": "听雨",
+      "durationMs": 96000,
+      "rms": 0.1223,
+      "peak": 0.5312
+    },
+    {
+      "title": "出发吧",
+      "durationMs": 60000,
+      "rms": 0.147,
+      "peak": 0.6178
+    },
+    {
+      "title": "晚安星球",
+      "durationMs": 106667,
+      "rms": 0.1115,
+      "peak": 0.5605
+    },
+    {
+      "title": "晒太阳",
+      "durationMs": 71111,
+      "rms": 0.1344,
+      "peak": 0.5703
+    },
+    {
+      "title": "风吹小河",
+      "durationMs": 83478,
+      "rms": 0.1287,
+      "peak": 0.5602
+    },
+    {
+      "title": "草地野餐",
+      "durationMs": 64000,
+      "rms": 0.1459,
+      "peak": 0.6098
+    }
+  ],
+  "browser": {
+    "steps": [
+      {
+        "name": "控制台、独立竖屏和模拟观众端从真实入口打开",
+        "ok": true,
+        "ms": 3894
+      },
+      {
+        "name": "加入、改名、同名新观众与跨窗口同步",
+        "ok": true,
+        "ms": 1220
+      },
+      {
+        "name": "模拟礼物逐个触发、日志布局与弹幕安全显示",
+        "ok": true,
+        "ms": 1776
+      },
+      {
+        "name": "人气票点播、合成出声、暂停恢复、待播移除与切歌",
+        "ok": true,
+        "ms": 3054
+      },
+      {
+        "name": "录制带音轨的直播画面并解码检查 1080 × 1920 视频",
+        "ok": true,
+        "ms": 6028
+      },
+      {
+        "name": "本地 WAV 文件真实导入、搜索、解码与播放定位",
+        "ok": true,
+        "ms": 1700
+      },
+      {
+        "name": "设置落盘、33 人集合、目标触发跑操、暂停和手动回场",
+        "ok": true,
+        "ms": 5627
+      },
+      {
+        "name": "画面截图与本场记录可导出，分辨率正确",
+        "ok": true,
+        "ms": 861
+      },
+      {
+        "name": "清场确认与观众窗口重新加入",
+        "ok": true,
+        "ms": 859
+      },
+      {
+        "name": "七个采集页同时连接，写指令后都能更新",
+        "ok": true,
+        "ms": 2362
+      },
+      {
+        "name": "关掉采集窗口再打开会恢复真实状态",
+        "ok": true,
+        "ms": 270
+      },
+      {
+        "name": "桌面、平板和手机宽度无横向溢出，关键面板内容未被裁剪",
+        "ok": true,
+        "ms": 1347
+      },
+      {
+        "name": "控制台、观众和采集页自动无障碍规则检查",
+        "ok": true,
+        "ms": 1602
+      },
+      {
+        "name": "服务真实关停后原窗口自动重连，偏好与导入曲目恢复",
+        "ok": true,
+        "ms": 3453
+      },
+      {
+        "name": "浏览器没有访问外网，没有未处理异常",
+        "ok": true,
+        "ms": 0
+      }
+    ],
+    "errors": [],
+    "requests": [],
+    "dimensions": [
+      {
+        "width": 1440,
+        "height": 900,
+        "excess": 0,
+        "clipping": [],
+        "totalHeight": 900
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "excess": 0,
+        "clipping": [],
+        "totalHeight": 720
+      },
+      {
+        "width": 1130,
+        "height": 768,
+        "excess": 0,
+        "clipping": [],
+        "totalHeight": 768
+      },
+      {
+        "width": 1024,
+        "height": 790,
+        "excess": 0,
+        "clipping": [],
+        "totalHeight": 1195
+      },
+      {
+        "width": 800,
+        "height": 850,
+        "excess": 0,
+        "clipping": [],
+        "totalHeight": 1180
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "excess": 0,
+        "clipping": [],
+        "totalHeight": 2024
+      },
+      {
+        "width": 320,
+        "height": 690,
+        "excess": 0,
+        "clipping": [],
+        "totalHeight": 2036
+      }
+    ],
+    "a11y": [
+      {
+        "name": "desk",
+        "passes": 28,
+        "incomplete": 2,
+        "violations": []
+      },
+      {
+        "name": "stage",
+        "passes": 10,
+        "incomplete": 0,
+        "violations": []
+      },
+      {
+        "name": "audience",
+        "passes": 24,
+        "incomplete": 0,
+        "violations": []
+      }
+    ],
+    "version": "158.0.4370.45",
+    "recording": {
+      "width": 1080,
+      "height": 1920,
+      "seconds": 5.19,
+      "bytes": 2361074,
+      "peak": 0.2311,
+      "audioFrames": 244800,
+      "startupMs": 2500
+    },
+    "reconnectMs": 1341
+  },
+  "visual": {
+    "anchors": [
+      {
+        "name": "room",
+        "label": "点歌台",
+        "xPct": 0.4,
+        "yPct": 2.05,
+        "ok": true
+      },
+      {
+        "name": "room",
+        "label": "等待点歌",
+        "xPct": 3.8,
+        "yPct": 1.4,
+        "ok": true
+      },
+      {
+        "name": "room",
+        "label": "双熊跳舞",
+        "xPct": 0.29,
+        "yPct": 0.39,
+        "ok": true
+      },
+      {
+        "name": "room",
+        "label": "点歌",
+        "xPct": 0.56,
+        "yPct": 0.07,
+        "ok": true
+      },
+      {
+        "name": "room",
+        "label": "小心心",
+        "xPct": 2.57,
+        "yPct": 0.88,
+        "ok": true
+      },
+      {
+        "name": "room",
+        "label": "点赞到 2000 去跑操",
+        "xPct": 1.48,
+        "yPct": 0.12,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "郁金香跑操",
+        "xPct": 0.35,
+        "yPct": 1.34,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "33 人同跑",
+        "xPct": 2.78,
+        "yPct": 1.43,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "01:39",
+        "xPct": 0.83,
+        "yPct": 1.51,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "第 1 圈",
+        "xPct": 1.83,
+        "yPct": 0.79,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "58%",
+        "xPct": 3.01,
+        "yPct": 0.96,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "发「加入」或送任意礼物跟跑",
+        "xPct": 0.09,
+        "yPct": 1.56,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "更换性别",
+        "xPct": 1.29,
+        "yPct": 0.03,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "熊熊变身",
+        "xPct": 1.29,
+        "yPct": 0.03,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "扔香蕉皮",
+        "xPct": 1.11,
+        "yPct": 0.49,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "全员变装",
+        "xPct": 1.46,
+        "yPct": 0.49,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "出列耍帅",
+        "xPct": 1.46,
+        "yPct": 1.27,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "前排领队",
+        "xPct": 1.46,
+        "yPct": 1.27,
+        "ok": true
+      }
+    ],
+    "colors": [
+      {
+        "name": "room",
+        "label": "墙面",
+        "rgb": [
+          237,
+          228,
+          208
+        ],
+        "target": [
+          240,
+          223,
+          191
+        ],
+        "err": 17,
+        "ok": true
+      },
+      {
+        "name": "room",
+        "label": "沙发",
+        "rgb": [
+          246,
+          226,
+          164
+        ],
+        "target": [
+          241,
+          226,
+          191
+        ],
+        "err": 27,
+        "ok": true
+      },
+      {
+        "name": "room",
+        "label": "地毯",
+        "rgb": [
+          245,
+          227,
+          192
+        ],
+        "target": [
+          226,
+          214,
+          180
+        ],
+        "err": 19,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "草地",
+        "rgb": [
+          204,
+          227,
+          111
+        ],
+        "target": [
+          225,
+          236,
+          118
+        ],
+        "err": 21,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "跑道",
+        "rgb": [
+          239,
+          177,
+          151
+        ],
+        "target": [
+          220,
+          163,
+          134
+        ],
+        "err": 19,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "label": "内场",
+        "rgb": [
+          207,
+          237,
+          89
+        ],
+        "target": [
+          207,
+          230,
+          102
+        ],
+        "err": 13,
+        "ok": true
+      }
+    ],
+    "ownBaseline": [
+      {
+        "name": "room",
+        "percent": 0,
+        "ok": true
+      },
+      {
+        "name": "duet",
+        "percent": 0,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "percent": 0,
+        "ok": true
+      },
+      {
+        "name": "finish",
+        "percent": 0,
+        "ok": true
+      }
+    ],
+    "motion": [
+      {
+        "name": "duet",
+        "percent": 3.78,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "percent": 3.04,
+        "ok": true
+      }
+    ],
+    "labels": [
+      {
+        "name": "room",
+        "count": 9,
+        "expected": 9,
+        "ok": true
+      },
+      {
+        "name": "run",
+        "count": 33,
+        "expected": 33,
+        "ok": true
+      }
+    ],
+    "overlays": [
+      {
+        "name": "chat-off",
+        "label": "默认隐藏普通弹幕",
+        "ok": true
+      },
+      {
+        "name": "chat-on",
+        "label": "允许普通弹幕上屏",
+        "ok": true
+      },
+      {
+        "name": "anonymous",
+        "label": "客厅点歌隐藏昵称",
+        "ok": true
+      },
+      {
+        "name": "track-hanger",
+        "label": "操场衣架解救后剩 9 秒",
+        "ok": true
+      },
+      {
+        "name": "anonymous-slip",
+        "label": "香蕉皮互动隐藏昵称",
+        "ok": true
+      },
+      {
+        "name": "anonymous-finish",
+        "label": "合影隐藏昵称",
+        "ok": true
+      }
+    ]
+  },
+  "load": {
+    "http": {
+      "concurrency": 12,
+      "requests": 1392,
+      "acknowledged": 1392,
+      "duplicates": 120,
+      "failed": 0,
+      "elapsedMs": 2569.86,
+      "throughput": 541.66,
+      "p95": 33.55,
+      "max": 91.07,
+      "likes": 960,
+      "expectedLikes": 960,
+      "participants": 72
+    },
+    "simulation": {
+      "elapsedMs": 90.11,
+      "virtualHours": 5.83,
+      "rounds": 1000,
+      "wrong": 0,
+      "participants": 72,
+      "maxLog": 50,
+      "receiptCount": 8192,
+      "bytes": 18157
+    }
+  },
+  "perf": {
+    "browser": "158.0.4370.45",
+    "errors": [],
+    "room": {
+      "frames": 181,
+      "ms": 2999.9,
+      "meanFps": 60,
+      "medianFps": 59.88,
+      "gapP95": 16.9,
+      "worst": 18.6,
+      "over100": 0
+    },
+    "run": {
+      "frames": 299,
+      "ms": 4999.7,
+      "meanFps": 59.6,
+      "medianFps": 59.88,
+      "gapP95": 16.9,
+      "worst": 32.6,
+      "over100": 0
+    },
+    "withDesk": {
+      "frames": 181,
+      "ms": 2998,
+      "meanFps": 60.04,
+      "medianFps": 59.88,
+      "gapP95": 17.3,
+      "worst": 21.4,
+      "over100": 0
+    },
+    "full": {
+      "frames": 177,
+      "ms": 3001,
+      "meanFps": 58.65,
+      "medianFps": 59.88,
+      "gapP95": 21.7,
+      "worst": 30.1,
+      "over100": 0
+    },
+    "latency": {
+      "samples": 40,
+      "median": 34,
+      "p95": 67.6,
+      "worst": 73.8
+    }
+  },
+  "finish": "2026-12-16T10:56:34.631Z",
+  "passed": 22,
+  "total": 22,
+  "success": true
+}

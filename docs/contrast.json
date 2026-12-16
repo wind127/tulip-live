@@ -1,0 +1,164 @@
+{
+  "fingerprint": "67f3c75783bd76aea22b042a3e4033658016a34c757f93c7fe5dc69de12fcbcb",
+  "items": [
+    {
+      "selector": "#preview-heading",
+      "color": "rgb(252, 255, 250)",
+      "minRatio": 9.52,
+      "ok": true
+    },
+    {
+      "selector": "#copy",
+      "color": "rgb(217, 235, 228)",
+      "minRatio": 7.75,
+      "ok": true
+    },
+    {
+      "selector": ".monitor-foot > span",
+      "color": "rgb(199, 219, 213)",
+      "minRatio": 6.64,
+      "ok": true
+    },
+    {
+      "selector": "#record-label",
+      "color": "rgb(217, 235, 228)",
+      "minRatio": 7.75,
+      "ok": true
+    },
+    {
+      "selector": "#song-count",
+      "color": "rgb(22, 77, 64)",
+      "minRatio": 9.68,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(6) > .rank",
+      "color": "rgb(82, 109, 99)",
+      "minRatio": 5.64,
+      "ok": true
+    },
+    {
+      "selector": "span[title=\"草莓蛋糕\"]",
+      "color": "rgb(27, 50, 47)",
+      "minRatio": 13.6,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(6) > .list-time",
+      "color": "rgb(91, 113, 109)",
+      "minRatio": 5.21,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(7) > .rank",
+      "color": "rgb(82, 109, 99)",
+      "minRatio": 5.64,
+      "ok": true
+    },
+    {
+      "selector": "span[title=\"听雨\"]",
+      "color": "rgb(27, 50, 47)",
+      "minRatio": 13.6,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(7) > .list-time",
+      "color": "rgb(91, 113, 109)",
+      "minRatio": 5.21,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(8) > .rank",
+      "color": "rgb(82, 109, 99)",
+      "minRatio": 5.64,
+      "ok": true
+    },
+    {
+      "selector": "span[title=\"出发吧\"]",
+      "color": "rgb(27, 50, 47)",
+      "minRatio": 13.6,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(8) > .list-time",
+      "color": "rgb(91, 113, 109)",
+      "minRatio": 5.21,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(9) > .rank",
+      "color": "rgb(82, 109, 99)",
+      "minRatio": 5.64,
+      "ok": true
+    },
+    {
+      "selector": "span[title=\"晚安星球\"]",
+      "color": "rgb(27, 50, 47)",
+      "minRatio": 13.6,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(9) > .list-time",
+      "color": "rgb(91, 113, 109)",
+      "minRatio": 5.21,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(10) > .rank",
+      "color": "rgb(82, 109, 99)",
+      "minRatio": 5.64,
+      "ok": true
+    },
+    {
+      "selector": "span[title=\"晒太阳\"]",
+      "color": "rgb(27, 50, 47)",
+      "minRatio": 13.6,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(10) > .list-time",
+      "color": "rgb(91, 113, 109)",
+      "minRatio": 5.21,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(11) > .rank",
+      "color": "rgb(82, 109, 99)",
+      "minRatio": 5.64,
+      "ok": true
+    },
+    {
+      "selector": "span[title=\"风吹小河\"]",
+      "color": "rgb(27, 50, 47)",
+      "minRatio": 13.6,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(11) > .list-time",
+      "color": "rgb(91, 113, 109)",
+      "minRatio": 5.21,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(12) > .rank",
+      "color": "rgb(82, 109, 99)",
+      "minRatio": 5.64,
+      "ok": true
+    },
+    {
+      "selector": "span[title=\"草地野餐\"]",
+      "color": "rgb(27, 50, 47)",
+      "minRatio": 13.6,
+      "ok": true
+    },
+    {
+      "selector": ".song:nth-child(12) > .list-time",
+      "color": "rgb(91, 113, 109)",
+      "minRatio": 5.21,
+      "ok": true
+    }
+  ],
+  "success": true,
+  "browser": "158.0.4370.45",
+  "at": "2026-12-16T11:04:11.737Z"
+}

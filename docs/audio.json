@@ -1,0 +1,55 @@
+{
+  "node": "v22.17.1",
+  "platform": "win32 x64",
+  "fingerprint": "67f3c75783bd76aea22b042a3e4033658016a34c757f93c7fe5dc69de12fcbcb",
+  "items": [
+    {
+      "ext": "wav",
+      "codec": "pcm_s16le",
+      "toneHz": 330,
+      "bytes": 1058478,
+      "durationMs": 12000,
+      "peak": 0.125,
+      "playing": true
+    },
+    {
+      "ext": "mp3",
+      "codec": "libmp3lame",
+      "toneHz": 392,
+      "bytes": 96566,
+      "durationMs": 12000,
+      "peak": 0.1188,
+      "playing": true
+    },
+    {
+      "ext": "m4a",
+      "codec": "aac",
+      "toneHz": 440,
+      "bytes": 113024,
+      "durationMs": 12000,
+      "peak": 0.1251,
+      "playing": true
+    },
+    {
+      "ext": "ogg",
+      "codec": "libvorbis",
+      "toneHz": 494,
+      "bytes": 26149,
+      "durationMs": 12003,
+      "peak": 0.1275,
+      "playing": true
+    },
+    {
+      "ext": "flac",
+      "codec": "flac",
+      "toneHz": 523,
+      "bytes": 154460,
+      "durationMs": 12000,
+      "peak": 0.125,
+      "playing": true
+    }
+  ],
+  "success": true,
+  "browser": "158.0.4370.45",
+  "completed": "2026-12-16T11:06:13.463Z"
+}

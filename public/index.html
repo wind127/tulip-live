@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#eff4f2" />
+    <link rel="icon" href="/art/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <title>团团放送局 · 直播控制台</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell toolbar">
+        <h1 class="brand"><img src="/art/logo.svg" width="52" height="44" alt="" />团团放送局</h1>
+        <span class="status" id="status" role="status">连接中</span>
+        <div class="top-actions">
+          <div class="sound-control">
+            <button type="button" id="sound" class="plain" aria-label="开启声音" aria-pressed="false">
+              <span data-icon="volume-x"></span><span class="desktop">开启声音</span>
+            </button>
+            <input type="range" id="volume" min="0" max="100" value="38" aria-label="播放音量" hidden />
+          </div>
+          <a href="/audience" class="plain" target="_blank" rel="noopener" aria-label="打开观众端"
+            ><span data-icon="users-round"></span><span class="desktop">观众端</span></a
+          >
+          <button class="plain" id="settings" aria-label="场景设置">
+            <span data-icon="settings"></span><span class="desktop">设置</span>
+          </button>
+          <a href="/stage" class="button primary stage-link" target="_blank" rel="noopener"
+            ><span data-icon="external-link"></span>纯净画面</a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="shell studio">
+      <section class="monitor" aria-labelledby="preview-heading">
+        <div class="monitor-title">
+          <h2 id="preview-heading"><span class="pip"></span>直播预览</h2>
+          <button id="copy" class="plain" title="复制纯净画面地址">
+            <span data-icon="copy"></span>复制地址
+          </button>
+        </div>
+        <div class="viewport">
+          <iframe id="preview" src="/stage?preview" title="竖屏直播预览" allow="fullscreen"></iframe>
+        </div>
+        <div class="monitor-foot">
+          <span>9∶16　1080 × 1920</span>
+          <div class="row">
+            <button
+              class="plain"
+              id="record"
+              title="录制竖屏与已开启的声音，停止后下载 WebM"
+              aria-pressed="false"
+            >
+              <span class="record-pip"></span><span id="record-label">录制</span>
+            </button>
+            <button class="plain square" id="save" title="保存当前画面" aria-label="保存当前画面">
+              <span data-icon="camera"></span>
+            </button>
+            <button class="plain square" id="expand" title="全屏预览" aria-label="全屏预览">
+              <span data-icon="maximize-2"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="stack tools">
+        <section class="panel scene-panel" aria-labelledby="scene-title">
+          <div class="between">
+            <div class="row">
+              <h2 id="scene-heading">
+                <span data-icon="house"></span><span id="scene-title">双熊客厅</span>
+              </h2>
+              <span id="headcount" class="badge">0 人</span>
+            </div>
+            <div class="scene-controls row">
+              <button type="button" id="tour" class="plain demo">
+                <span data-icon="play"></span>45 秒演示
+              </button>
+              <button type="button" id="pause" class="plain square" aria-label="暂停放送" title="暂停放送">
+                <span data-icon="pause"></span>
+              </button>
+            </div>
+          </div>
+          <div class="progress-row">
+            <span id="progress-label">本轮点赞</span>
+            <progress id="progress" aria-label="本轮点赞" max="2000" value="0"></progress>
+            <span class="num" id="score">0 / 2,000</span>
+          </div>
+          <div class="scene-actions">
+            <button data-like="100" class="like"><span data-icon="heart"></span>+100</button>
+            <button data-like="500" class="like"><span data-icon="heart"></span>+500</button>
+            <button id="crowd"><span data-icon="users-round"></span>33 人集合</button>
+            <button id="switch" class="primary"><span data-icon="flag"></span>去跑操</button>
+          </div>
+        </section>
+        <section class="panel simulator" aria-labelledby="sim-title">
+          <div class="between">
+            <h2 id="sim-title"><span data-icon="message-circle"></span>互动模拟</h2>
+            <button id="identity" class="identity" aria-label="更换模拟观众">
+              <span id="avatar"></span><span id="who">新观众</span><span data-icon="chevron-down"></span>
+            </button>
+          </div>
+          <form id="comment-form" class="comment-form">
+            <input
+              id="comment"
+              placeholder="发一条弹幕，例如「加油」"
+              aria-label="模拟弹幕"
+              maxlength="96"
+              autocomplete="off"
+              required
+            />
+            <button class="soft" type="submit"><span data-icon="send"></span>发送</button>
+          </form>
+          <div class="quick row">
+            <button data-say="加入">加入</button><button data-say="加油">加油</button
+            ><button data-say="跳舞">跳舞</button> <button data-say="变身">变身</button
+            ><button data-say="点歌">点歌</button>
+          </div>
+          <div class="tray-heading between">
+            <h3>互动礼物</h3>
+            <span class="caption" id="ticket-count">仅供模拟 · 无需付款</span>
+          </div>
+          <div class="tray" id="gifts"></div>
+        </section>
+      </div>
+      <aside class="stack aux">
+        <section class="panel radio-panel" aria-labelledby="music-title">
+          <div class="between">
+            <h2 id="music-title"><span data-icon="music-2"></span>点歌台</h2>
+            <button id="upload" class="plain small"><span data-icon="upload"></span>导入音乐</button>
+            <input id="file" type="file" accept=".mp3,.wav,.ogg,.m4a,.flac" multiple hidden />
+          </div>
+          <div class="player">
+            <div class="record" id="disc"><div></div></div>
+            <div class="now">
+              <strong id="playing">等待点歌</strong>
+              <span id="requester">从歌单中添加一首歌</span>
+            </div>
+            <button id="play" class="round" title="播放" aria-label="播放">
+              <span data-icon="play"></span>
+            </button>
+            <button id="skip" class="plain square" title="下一首" aria-label="下一首">
+              <span data-icon="skip-forward"></span>
+            </button>
+            <progress id="song-progress" value="0" max="1" aria-label="歌曲进度"></progress>
+          </div>
+          <div class="tabs" role="group" aria-label="点歌台列表">
+            <button data-list="library" aria-pressed="true">歌单 <span id="song-count">12</span></button>
+            <button data-list="queue" aria-pressed="false">待播 <span id="queue-count">0</span></button>
+            <button class="plain square search-toggle" id="searchBtn" title="搜索歌单" aria-label="搜索歌单">
+              <span data-icon="search"></span>
+            </button>
+          </div>
+          <input type="search" placeholder="查找歌名" aria-label="搜索歌曲" id="search" hidden />
+          <div id="songs" class="scroll song-list" role="region" tabindex="0" aria-label="歌曲"></div>
+        </section>
+        <section class="panel log-panel" aria-label="活动">
+          <div class="tabs" role="group" aria-label="互动详情">
+            <button data-feed="log" aria-pressed="true">互动记录</button>
+            <button data-feed="people" aria-pressed="false">观众 <span id="guest-count">0</span></button>
+            <button
+              id="export"
+              class="plain square"
+              title="导出本场概况与最近 50 条记录"
+              aria-label="导出本场记录"
+            >
+              <span data-icon="download"></span>
+            </button>
+          </div>
+          <div class="scroll feed" id="feed" role="region" tabindex="0" aria-label="最近的互动记录"></div>
+        </section>
+      </aside>
+    </main>
+    <dialog id="preferences">
+      <form method="dialog" id="pref-form">
+        <div class="dialog-head between">
+          <h2>场景设置</h2>
+          <button type="button" data-close class="plain square" aria-label="关闭设置">
+            <span data-icon="x"></span>
+          </button>
+        </div>
+        <div class="fields">
+          <label>点赞目标<input name="target" type="number" min="1" max="1000000" required /></label>
+          <label>跑操时长（秒）<input name="duration" type="number" min="15" max="1800" required /></label>
+          <label>每场圈数<input name="laps" type="number" min="1" max="5" required /></label>
+        </div>
+        <p class="caption">时长和圈数从下一场跑操开始生效。仅在客厅累计本轮点赞。</p>
+        <label class="toggle">点歌需要模拟人气票<input type="checkbox" name="ticket" /></label>
+        <label class="toggle">显示观众昵称<input type="checkbox" name="tags" /></label>
+        <label class="toggle">显示操场中央的玩法提示<input type="checkbox" name="hints" /></label>
+        <label class="toggle">互动提示、飘花与提示音<input type="checkbox" name="effects" /></label>
+        <label class="toggle">普通弹幕上屏<input type="checkbox" name="chat" /></label>
+        <div class="reset-actions">
+          <button id="clear-likes" type="button" class="plain small">清零本轮点赞</button>
+          <button id="clear-all" type="button" class="plain small danger">开始新场次</button>
+        </div>
+        <button type="submit" class="primary block">保存设置</button>
+        <p class="caption">数据仅在本机使用。服务重启后保留设置和本地歌库，观众与互动记录会重置。</p>
+      </form>
+    </dialog>
+    <dialog id="picker">
+      <div class="dialog-head between">
+        <h2>切换观众</h2>
+        <button type="button" data-close class="plain square" aria-label="关闭观众选择">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <form id="new-guest" class="comment-form">
+        <input
+          type="text"
+          id="new-name"
+          maxlength="20"
+          required
+          placeholder="新观众昵称"
+          aria-label="新观众昵称"
+          autocomplete="off"
+        />
+        <select id="new-skin" aria-label="小熊外观">
+          <option value="cocoa">棕熊</option>
+          <option value="milk">白熊</option>
+        </select>
+        <button type="submit" class="primary">加入</button>
+      </form>
+      <div id="guest-grid" class="guest-grid scroll"></div>
+    </dialog>
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2>开始新场次？</h2>
+        <p>本场的观众、互动、点赞和点歌队列将清空。设置和本地音乐会保留。</p>
+        <div class="row">
+          <button value="cancel">取消</button><button class="primary" value="ok">确认清场</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="notice" hidden role="status" aria-live="polite"></div>
+    <script type="module" src="/js/desk.js"></script>
+  </body>
+</html>

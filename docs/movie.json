@@ -1,0 +1,18 @@
+{
+  "file": "Tulip-Live-demo.mp4",
+  "sha256": "75c95ec49795940d1d07d382867f1142ac9ba0cba0305b5942db782242094b6a",
+  "bytes": 31132085,
+  "duration": 50.02,
+  "videoFrames": 1200,
+  "codec": "H.264",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "audio": "AAC",
+  "sampleRate": 48000,
+  "peakDb": -3.8,
+  "meanDb": -17.3,
+  "sampledFrames": 50,
+  "differentFrames": 50,
+  "success": true
+}

@@ -1,0 +1,97 @@
+{
+  "node": "v22.17.1",
+  "platform": "win32 x64",
+  "fingerprint": "67f3c75783bd76aea22b042a3e4033658016a34c757f93c7fe5dc69de12fcbcb",
+  "start": "2026-12-16T11:06:13.697Z",
+  "concurrency": 8,
+  "streams": 2,
+  "batch": 4096,
+  "total": 24576,
+  "afterCapBudgetMiB": 8,
+  "samples": [
+    {
+      "requests": 0,
+      "heapMiB": 6.879,
+      "rssMiB": 47.961,
+      "externalMiB": 3.543,
+      "receipts": 0,
+      "actors": 72,
+      "log": 1,
+      "effects": 0,
+      "likes": 0
+    },
+    {
+      "requests": 4096,
+      "heapMiB": 9.36,
+      "rssMiB": 84.734,
+      "externalMiB": 3.553,
+      "receipts": 4096,
+      "actors": 72,
+      "log": 50,
+      "effects": 24,
+      "likes": 2730
+    },
+    {
+      "requests": 8192,
+      "heapMiB": 10.94,
+      "rssMiB": 86.918,
+      "externalMiB": 3.553,
+      "receipts": 8192,
+      "actors": 72,
+      "log": 50,
+      "effects": 24,
+      "likes": 5461
+    },
+    {
+      "requests": 12288,
+      "heapMiB": 9.961,
+      "rssMiB": 88.137,
+      "externalMiB": 3.548,
+      "receipts": 8192,
+      "actors": 72,
+      "log": 50,
+      "effects": 24,
+      "likes": 8192
+    },
+    {
+      "requests": 16384,
+      "heapMiB": 9.976,
+      "rssMiB": 88.418,
+      "externalMiB": 3.548,
+      "receipts": 8192,
+      "actors": 72,
+      "log": 50,
+      "effects": 24,
+      "likes": 10922
+    },
+    {
+      "requests": 20480,
+      "heapMiB": 10.025,
+      "rssMiB": 89.727,
+      "externalMiB": 3.548,
+      "receipts": 8192,
+      "actors": 72,
+      "log": 50,
+      "effects": 24,
+      "likes": 13653
+    },
+    {
+      "requests": 24576,
+      "heapMiB": 10.029,
+      "rssMiB": 90.352,
+      "externalMiB": 3.548,
+      "receipts": 8192,
+      "actors": 72,
+      "log": 50,
+      "effects": 24,
+      "likes": 16384
+    }
+  ],
+  "success": true,
+  "afterCapSpreadMiB": 0.979,
+  "streamBytes": [
+    14213567,
+    14201610
+  ],
+  "finish": "2026-12-16T11:06:31.958Z"
+}

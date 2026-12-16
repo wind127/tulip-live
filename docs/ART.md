@@ -1,0 +1,20 @@
+# 场景与声音来源
+
+参考范围为用户提供的三张竖屏画面，取其构图和互动规则。直播间账号、真实用户昵称、原截图与平台导航没有打包。双熊、表情、舞步、跑道几何、名牌、动效与礼物小图由项目内代码绘制。内置曲目为本项目编排的合成音乐，不含原图中商业歌曲的音频，也不会从网络下载音乐。
+
+两张无字背景由内置 image_gen 工具生成，原始提示如下。若换成自己的素材，保留同名 PNG 文件和对应构图即可。项目对外开放或用于商业直播前，应确认品牌、形象、音乐及平台使用授权。
+
+## public/art/room.png
+
+Use case: illustration-story
+Asset type: background plate for a vertical 9:16 Chinese 2D cozy interactive live animation. Tall full-bleed portrait, 1080x1920, no border.
+Primary request: Paint the completely empty living room environment of a heartwarming Chinese kawaii bear couple. Straight-on camera, no side walls. Precise clean, fine cocoa ink outlines and very gentle watercolor and colored-pencil shading, summery sunlight, high-key buttery milk and apricot palette, subtly tactile paper texture. Resemble a polished hand-drawn 2D mobile game. It must be simple, with generous empty negative space for overlay graphics and animated characters I'll add separately.
+Composition is crucial. In the TOP HALF of the image an enormous smooth pale pale custard wall, only decorated in the far upper left corner by one small, lovingly detailed square framed portrait of a tiny rounded chubby cinnamon bear and a tiny white bear with dark ears having cake together, and directly below that portrait one slim honey-wood floating shelf holding a tiny succulent, a cute cream rabbit figurine, a red mushroom figurine and a blue teacup. All of those decorations are only in upper LEFT third above y=26%. Bare wall everywhere else. At far upper right a small partly cropped window showing calm blue sky, white puffy clouds, thin wood frame. No curtains. Leave the entire area between y=27% and 45% utterly blank pale cream wall.
+At y=46% (almost halfway down the image) the TOP of a low plush butter yellow two-seater sofa starts. Sofa is at the left, front-on, spans 78 percent of the width, very round clean silhouette, exactly two back cushions and one long seat, NO loose cushions or objects. Sofa feet at y=60%. One slim honey wooden standing coat tree at the extreme right side of the couch. Wall meets the floor at y=55%. Lower 45% honey oak parquet herringbone flooring. In front of the sofa a big, very pale ivory oval woven braided jute rug with a pair of thin caramel accent rings and fine concentric stitching lies flat on the floor, centered horizontally, almost full width, top edge at y=61%, bottom of rug around y=85%. Leave unobstructed floor under it. Cozy and luminous, elegant restrained hues. No objects in front of the sofa, no foreground furniture, no people, no free standing animals, no other decoration, no lamps, no UI, no words, no text, no watermarks, no numbers, no logo.
+
+## public/art/field.png
+
+Use case: illustration-story
+Asset type: full-bleed 9:16 vertical portrait empty field background for a hand-painted Chinese cute 2D game. 1080x1920 portrait. A texture plate.
+Primary request: Looking exactly vertically down from overhead onto a luminous fresh spring green grassy meadow. The grass across the entire image is mostly plain soft light chartreuse yellow-green, subtle variegated cloudlike watercolor paper brush texture with understated miniature tufts. Bright and fresh. A FEW very tiny fallen light yellow and white petals far apart. The grass occupies the top 88 percent edge to edge, completely empty to place a running track and game characters later. NO running track in this image.
+Along ONLY the extreme bottom edge, a beautiful, lush border bed of blooming tulips, illustrated with detailed soft colored pencils and gentle painterly realistic watercolor, some vibrant pink, peach pink, coral and some milk-white or pale yellow flowers with layered upward green curling leaves, varying natural heights. Tulips occupy bottom 12% of image rising just slightly more along the two bottom corners. No flowers anywhere else. Vibrant and crisp but soft like an expensive illustrated picture book. No horizon, no sky, no walls, no trees, no rocks, no paths, no structures, no objects in grass, no characters, no tracks, no ovals, no lines, no labels or words, no watermark.

@@ -1,0 +1,108 @@
+.audience {
+  display: grid;
+  align-items: center;
+  min-height: 100dvh;
+  padding: 20px;
+}
+.seat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 450px);
+  justify-content: center;
+  gap: 22px;
+  margin: auto;
+  max-width: 100%;
+}
+.seat .viewport {
+  height: clamp(680px, calc(100dvh - 40px), 862px);
+  aspect-ratio: 9/16;
+  width: auto;
+  border-radius: 20px;
+}
+.viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.viewer .brand {
+  font-size: 19px;
+}
+.viewer .comment-form,
+.viewer .quick,
+.viewer .tray-heading {
+  margin: 0;
+}
+.viewer .tray-heading h2 {
+  font-size: 15px;
+}
+.viewer .tray {
+  flex: 1;
+}
+.viewer .gift {
+  min-height: 83px;
+}
+.viewer .status {
+  display: flex;
+}
+.viewer .pick-song select {
+  flex: 1;
+}
+.viewer .gift img {
+  width: 32px;
+  height: 32px;
+}
+.viewer #me,
+.viewer #join {
+  height: 52px;
+  padding-block: 4px;
+}
+.viewer #me > .row {
+  flex: 1;
+}
+.viewer #name-label {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.viewer .latest {
+  color: #285443;
+  background: var(--mist);
+  padding: 9px 12px;
+  border-radius: 11px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 950px) {
+  .audience {
+    display: block;
+    padding: 12px;
+  }
+  .seat {
+    display: flex;
+    flex-direction: column;
+    max-width: 472px;
+    gap: 12px;
+  }
+  .seat .viewport {
+    margin: auto;
+    height: clamp(360px, 53dvh, 550px);
+    width: auto;
+  }
+  .viewer {
+    padding: 15px;
+  }
+}
+@media (max-width: 400px) {
+  .viewer #join {
+    height: auto;
+    flex-wrap: wrap;
+  }
+  .viewer #join input {
+    min-width: 100%;
+  }
+  .viewer #join button,
+  .viewer #join select {
+    flex: 1;
+  }
+  .viewer .brand img {
+    display: block;
+  }
+}

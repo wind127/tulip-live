@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/art/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/audience.css" />
+    <title>团团放送局 · 模拟观众</title>
+  </head>
+  <body class="audience">
+    <main class="seat">
+      <div class="viewport"><iframe src="/stage?preview" title="直播画面"></iframe></div>
+      <section class="viewer panel" aria-label="模拟观众互动">
+        <div class="between">
+          <h1 class="brand"><img src="/art/logo.svg" width="44" height="38" alt="" />观众体验</h1>
+          <span class="status" id="status" role="status">连接中</span>
+        </div>
+        <form id="join" class="comment-form">
+          <input
+            id="name"
+            aria-label="昵称"
+            maxlength="20"
+            required
+            placeholder="输入昵称"
+            autocomplete="off"
+          />
+          <select id="skin" aria-label="角色">
+            <option value="cocoa">棕熊</option>
+            <option value="milk">白熊</option>
+          </select>
+          <button class="primary" type="submit">加入</button>
+        </form>
+        <div id="me" class="between" hidden>
+          <div class="row"><span id="head"></span><strong id="name-label"></strong></div>
+          <button class="plain small" id="rename">改名</button>
+          <button class="like" id="heart"><span data-icon="heart"></span>赞 +10</button>
+        </div>
+        <div class="between">
+          <strong id="info">等待开场</strong>
+          <span class="caption" id="tickets"></span>
+        </div>
+        <form id="comment-form" class="comment-form">
+          <input
+            id="comment"
+            aria-label="弹幕"
+            maxlength="96"
+            autocomplete="off"
+            placeholder="说点什么…"
+            required
+          />
+          <button type="submit" class="soft">发送</button>
+        </form>
+        <div class="quick row">
+          <button data-say="加油">加油</button><button data-say="跳舞">跳舞</button>
+          <button data-say="领跑">领跑</button><button data-say="点歌">点歌</button>
+        </div>
+        <div class="pick-song row" id="pick-song" hidden>
+          <select id="songs" aria-label="选择歌曲"></select
+          ><button id="request">点这首</button>
+        </div>
+        <div class="tray-heading between">
+          <h2>模拟礼物</h2>
+          <span class="caption">仅限本机 · 不涉及支付</span>
+        </div>
+        <div class="tray" id="gifts"></div>
+        <p class="caption latest" id="latest" aria-live="polite">填好昵称加入，你的小熊会在画面里出现。</p>
+      </section>
+    </main>
+    <div class="toast" id="notice" role="status" hidden></div>
+    <script type="module" src="/js/audience.js"></script>
+  </body>
+</html>
