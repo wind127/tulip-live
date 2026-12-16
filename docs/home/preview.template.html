@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#104c40" />
+    <meta
+      name="description"
+      content="互动主播、场控和短视频创作者可以在本机彩排点歌、跳舞和 33 人跑操。给小熊起个名字，现在就能试。"
+    />
+    <title>团团放送局 · 让你的小熊领跑</title>
+    <link rel="icon" href="../../public/art/logo.svg" />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="download" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+        </symbol>
+        <symbol id="send" viewBox="0 0 24 24"><path d="M3 10 21 3l-7 18-3-8-8-3ZM11 13 21 3" /></symbol>
+        <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8L6 20Z" fill="currentColor" /></symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5" /></symbol>
+        <symbol id="copy" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="12" height="12" rx="2" />
+          <path d="M5 15H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+        <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0c6-6 9 4 15 0v10c-6 4-9-6-15 0" /></symbol>
+        <symbol id="note" viewBox="0 0 24 24">
+          <path d="M9 17V5l12-3v13" />
+          <ellipse cx="6" cy="17" rx="3" ry="2.6" />
+          <ellipse cx="18" cy="15" rx="3" ry="2.6" />
+        </symbol>
+        <symbol id="camera" viewBox="0 0 24 24">
+          <path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11H2V8a1 1 0 0 1 1-1Z" />
+          <circle cx="12" cy="13" r="3.5" />
+        </symbol>
+        <symbol id="heart" viewBox="0 0 24 24">
+          <path d="M12 20C6 15 2 12 2 8c0-5 7-7 10-2 3-5 10-3 10 2 0 4-4 7-10 12Z" />
+        </symbol>
+        <symbol id="home" viewBox="0 0 24 24"><path d="M2 10 12 2l10 8m-18-1v12h6v-7h4v7h6V9" /></symbol>
+        <symbol id="sparkle" viewBox="0 0 32 32">
+          <path stroke="none" fill="currentColor" d="M16 0Q17 14 31 16 17 17 16 32 15 18 1 16 14 15 16 0Z" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="#try">
+          <img id="logo" width="52" height="44" src="../../public/art/logo.svg" alt="" />
+          团团放送局 <span lang="en">Tulip Live</span>
+        </a>
+        <nav aria-label="主页导航">
+          <a class="more" href="#why">适合谁</a>
+          <a href="#install" class="install-link">安装部署</a>
+          <a
+            class="more"
+            href="https://github.com/wind127/tulip-live/blob/main/docs/RESULTS.md"
+            target="_blank"
+            rel="noopener"
+            >实测结果<svg aria-hidden="true"><use href="#external" /></svg
+          ></a>
+        </nav>
+        <a
+          class="button pine get"
+          href="https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip"
+        >
+          <svg aria-hidden="true"><use href="#download" /></svg><span>下载 Windows 版</span>
+        </a>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="try" aria-labelledby="headline">
+        <div class="wrap">
+          <div class="pitch">
+            <h1 id="headline" aria-label="发一句「加入」，小熊就上场！">
+              发一句<span>加入</span><br />小熊就上场！
+            </h1>
+            <p>给互动主播和场控的本机彩排台。<br class="wide" />一个人就能排练点歌、转场和 33 人跑操。</p>
+          </div>
+          <div class="screen">
+            <div class="inside">
+              <svg class="spark one" aria-hidden="true"><use href="#sparkle" /></svg>
+              <svg class="spark two" aria-hidden="true"><use href="#sparkle" /></svg>
+              <div class="device">
+                <div class="glass">
+                  <canvas
+                    width="540"
+                    height="960"
+                    id="stage"
+                    role="img"
+                    aria-label="小熊的互动竖屏画面"
+                  ></canvas>
+                </div>
+              </div>
+              <div class="player">
+                <span id="scene">双熊客厅</span>
+                <button type="button" id="motion" title="暂停或播放画面" disabled>
+                  <svg aria-hidden="true"><use href="#pause" /></svg><span>暂停</span>
+                </button>
+                <button type="button" id="larger" disabled>
+                  <svg aria-hidden="true"><use href="#expand" /></svg>放大
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="try">
+            <form id="nick" aria-label="模拟观众入场">
+              <label for="name">昵称</label>
+              <input
+                id="name"
+                type="text"
+                maxlength="12"
+                value="小栗子"
+                placeholder="给小熊起名"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="send"
+                aria-describedby="notice"
+              />
+              <button class="button yellow" id="join" disabled>
+                <svg aria-hidden="true"><use href="#send" /></svg>发送「加入」
+              </button>
+            </form>
+            <div class="actions" role="group" aria-label="试玩互动">
+              <button type="button" id="song" title="点播《郁金香跑操》，点击后有声" disabled>
+                <svg aria-hidden="true"><use href="#note" /></svg><span>点歌</span>
+              </button>
+              <button type="button" id="dance" disabled>
+                <svg aria-hidden="true"><use href="#heart" /></svg>跳舞
+              </button>
+              <button type="button" id="lead" disabled>
+                <svg aria-hidden="true"><use href="#flag" /></svg>带队跑操
+              </button>
+              <button type="button" id="finish" disabled>
+                <svg aria-hidden="true"><use href="#camera" /></svg>冲线合影
+              </button>
+            </div>
+            <p class="status" role="status" id="notice">正在准备小熊。请使用新版 Edge 或 Chrome 打开。</p>
+          </div>
+          <div class="track" aria-hidden="true"><canvas id="team" width="1180" height="200"></canvas></div>
+        </div>
+      </section>
+      <aside class="local" aria-label="试玩说明">
+        <strong>本机试玩</strong>
+        <span>昵称只留在当前页面。观众和礼物均为模拟，未接入抖音账号、支付或推流。</span>
+      </aside>
+      <section class="wrap why" id="why" aria-labelledby="why-title">
+        <div class="needs">
+          <h2 id="why-title">一个人，怎么排练一整场？</h2>
+          <dl>
+            <dt>主播想试开场，还没观众</dt>
+            <dd>用观众端发一句「加入」，再点「33 人集合」。开播前就能看到满场的小熊。</dd>
+            <dt>场控要记点歌，又要盯转场</dt>
+            <dd>点歌自动排队。默认攒够 2,000 赞就带队跑操，歌接着播，合影 6 秒后回到客厅。</dd>
+            <dt>创作者录屏，不想带上操作按钮</dt>
+            <dd>用独立画面采集，或直接录成 1080 × 1920 竖屏 WebM。开启声音后还能录入台内音乐和音效。</dd>
+          </dl>
+        </div>
+        <figure>
+          <button type="button" class="shot" id="inspect" aria-label="放大主播控制台截图">
+            <img
+              src="../evidence/control.png"
+              width="1440"
+              height="900"
+              id="desk"
+              alt="主播控制台，左侧预览竖屏，中间发弹幕和切场，右侧管理点歌与互动记录"
+            />
+            <span
+              ><svg aria-hidden="true"><use href="#expand" /></svg
+            ></span>
+          </button>
+          <figcaption>
+            主播控制台实拍
+            <a href="https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4"
+              ><svg aria-hidden="true"><use href="#download" /></svg>50 秒有声演示</a
+            >
+          </figcaption>
+        </figure>
+      </section>
+      <section id="install" aria-labelledby="install-title">
+        <div class="wrap">
+          <div class="manual">
+            <h2 id="install-title">启动完整版</h2>
+            <p>一次启动，控制台、观众端和采集页都能用。</p>
+            <a
+              class="button pine"
+              href="https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip"
+            >
+              <svg aria-hidden="true"><use href="#download" /></svg>下载 Windows x64 免安装包
+            </a>
+            <p>
+              完整解压，双击 <code>Start.cmd</code>，点「开启声音」和<span class="keep">「45 秒演示」</span>。
+            </p>
+            <p>已有源码和 Node.js 22+？在根目录运行 <code>npm start</code>。</p>
+          </div>
+          <div class="agent">
+            <h2>一键部署 Prompt</h2>
+            <p>复制给能操作你电脑、能读取本仓库的 AI 助手。</p>
+            <div class="command">
+              <!-- prettier-ignore -->
+              <code id="prompt" tabindex="0">github.com/wind127/tulip-live
+按 DEPLOY.md 在本机部署并启动。</code>
+              <button type="button" class="button yellow" id="copy-prompt">
+                <svg aria-hidden="true"><use href="#copy" /></svg><span>复制提示词</span>
+              </button>
+              <span class="copy-status" id="copy-status" role="status"></span>
+            </div>
+            <p class="help">
+              下载需要仓库访问权。<a
+                href="https://github.com/wind127/tulip-live/blob/main/DEPLOY.md"
+                target="_blank"
+                rel="noopener"
+                >查看部署与排错说明<svg aria-hidden="true"><use href="#external" /></svg
+              ></a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>团团放送局 · Tulip Live</span>
+      <a href="https://github.com/wind127/tulip-live" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/wind127/tulip-live/blob/main/docs/GUIDE.md" target="_blank" rel="noopener"
+        >使用手册</a
+      >
+      <a href="https://github.com/wind127/tulip-live/blob/main/docs/RESULTS.md" target="_blank" rel="noopener"
+        >实测结果</a
+      >
+    </footer>
+    <dialog id="zoom" aria-label="放大查看">
+      <form method="dialog">
+        <button class="dismiss" aria-label="关闭大图" autofocus>
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </form>
+      <div id="zoomed"></div>
+    </dialog>
+    <img hidden src="../../public/art/room.png" id="room" alt="" />
+    <img hidden src="../../public/art/field.png" id="field" alt="" />
+    <script src="actions.js"></script>
+    <script type="module" src="try.js"></script>
+  </body>
+</html>
