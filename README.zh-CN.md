@@ -1,19 +1,19 @@
 # 团团放送局
 
-[English](README.md) · **简体中文** · **[离线试玩](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)** · **[Windows 版](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip)** · [50 秒演示](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
+[English](README.md) · **简体中文** · **[在线试玩](https://wind127.github.io/tulip-live/)** · **[Windows 版](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip)** · [离线试玩页](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html) · [50 秒演示](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
 
 **开播前，去哪儿找 33 个人帮你彩排？**<br>互动主播、场控和短视频创作者用一台电脑，就能排练点歌和跑操，顺手录成竖屏短片。
 
-[![本地优先](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#观众发一句画面怎么变) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#手动启动任选一种) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#手动启动任选一种) [![Release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.0.0)
+[![本地优先](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#观众发一句画面怎么变) [![在线试玩](https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/tulip-live/) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#手动启动任选一种) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#手动启动任选一种) [![Release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.0.0)
 
-<a href="https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html">
+<a href="https://wind127.github.io/tulip-live/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/home/cover.png">
-    <img width="1200" src="docs/home/cover.gif" alt="发一句「加入」，小熊就上场！双熊在客厅跳舞，戴着皇冠的领队带大家跑操。点击下载离线试玩页。">
+    <img width="1200" src="docs/home/cover.gif" alt="发一句「加入」，小熊就上场！双熊在客厅跳舞，戴着皇冠的领队带大家跑操。点击打开浏览器在线试玩。">
   </picture>
 </a>
 
-**先玩一轮**　下载试玩页，用浏览器打开。填上昵称，点一首歌，带队跑操，保存一张有你名字的合影。
+**先玩一轮**　直接打开[在线试玩](https://wind127.github.io/tulip-live/)（或下载[离线单文件页](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)）。填上昵称，点一首歌，带队跑操，保存一张有你名字的合影。
 
 观众、弹幕和礼物均在本机模拟。未接入抖音账号、支付或推流。
 

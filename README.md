@@ -1,19 +1,19 @@
 # Tulip Live · 团团放送局
 
-**English** · [简体中文](README.zh-CN.md) · **[Offline preview](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)** · **[Windows x64](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip)** · [50s demo](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
+**English** · [简体中文](README.zh-CN.md) · **[Play online](https://wind127.github.io/tulip-live/)** · **[Windows x64](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip)** · [Offline HTML](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html) · [50s demo](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
 
 **Where do you find 33 viewers to rehearse before going live?**<br>Interactive streamers, stage managers and short-video creators can rehearse song requests, dancing bears and 33-runner drills on one PC, then record a clean vertical short.
 
-[![Local-first](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#how-it-works) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#manual-launch) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#manual-launch) [![Release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.0.0)
+[![Local-first](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#how-it-works) [![Live Preview](https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/tulip-live/) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#manual-launch) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#manual-launch) [![Release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.0.0)
 
-<a href="https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html">
+<a href="https://wind127.github.io/tulip-live/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/home/cover.png">
-    <img width="1200" src="docs/home/cover.gif" alt="Send 加入 to bring a bear onstage, trigger a duet dance in the living room, and lead 33 runners across the tulip track. Click to download the offline preview.">
+    <img width="1200" src="docs/home/cover.gif" alt="Send 加入 to bring a bear onstage, trigger a duet dance in the living room, and lead 33 runners across the tulip track. Click to play the interactive browser preview.">
   </picture>
 </a>
 
-**Try one round offline.** Download the preview HTML and open it in any browser. Enter a nickname, request a song, lead the track drill and save a group photo with your name.
+**Try one round right in your browser.** Open the [online preview](https://wind127.github.io/tulip-live/) (or download the [offline HTML](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)). Enter a nickname, request a song, lead the track drill and save a group photo with your name.
 
 All viewers, chat messages and gifts are simulated locally. Tulip Live does not connect to Douyin accounts, payments or live-streaming relays. The UI and chat triggers are in Simplified Chinese.
 
