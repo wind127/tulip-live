@@ -1,54 +1,55 @@
-# 团团放送局
+# Tulip Live · 团团放送局
 
-**开播前，去哪儿找 33 个人帮你彩排？**<br>互动主播、场控和短视频创作者用一台电脑，就能排练点歌和跑操，顺手录成竖屏短片。
+**English** · [简体中文](README.zh-CN.md) · **[Offline preview](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)** · **[Windows x64](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip)** · [50s demo](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
+
+**Where do you find 33 viewers to rehearse before going live?**<br>Interactive streamers, stage managers and short-video creators can rehearse song requests, dancing bears and 33-runner drills on one PC, then record a clean vertical short.
+
+[![Local-first](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#how-it-works) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#manual-launch) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#manual-launch) [![Release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.0.0)
 
 <a href="https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/home/cover.png">
-    <img width="1200" src="docs/home/cover.gif" alt="发一句「加入」，小熊就上场！双熊在客厅跳舞，戴着皇冠的领队带大家跑操。点击下载离线试玩页。">
+    <img width="1200" src="docs/home/cover.gif" alt="Send 加入 to bring a bear onstage, trigger a duet dance in the living room, and lead 33 runners across the tulip track. Click to download the offline preview.">
   </picture>
 </a>
 
-**[离线试玩](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)** · **[Windows 版](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip)** · [50 秒演示](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
+**Try one round offline.** Download the preview HTML and open it in any browser. Enter a nickname, request a song, lead the track drill and save a group photo with your name.
 
-**先玩一轮**　下载试玩页，用浏览器打开。填上昵称，点一首歌，带队跑操，保存一张有你名字的合影。
+All viewers, chat messages and gifts are simulated locally. Tulip Live does not connect to Douyin accounts, payments or live-streaming relays. The UI and chat triggers are in Simplified Chinese.
 
-观众、弹幕和礼物均在本机模拟。未接入抖音账号、支付或推流。
+## One-prompt setup
 
-## 一键部署 Prompt
-
-复制给能访问本机和仓库的 AI 助手。
+Give this prompt to an AI assistant that can run commands on your PC.
 
 ```text
-github.com/wind127/tulip-live
-按 DEPLOY.md 在本机部署并启动。
+Deploy and launch https://github.com/wind127/tulip-live locally following DEPLOY.md.
 ```
 
-## 手动启动，任选一种
+## Manual launch
 
-- **Windows x64**　[下载免安装包（约 40 MB）](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip) → 完整解压 → 双击 `Start.cmd`。
-- **已有源码和 Node.js 22+**　在项目根目录运行 `npm start`，无需安装依赖。
+- **Windows x64** — [Download the portable ZIP (~40 MB)](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip), extract all files and double-click `Start.cmd`.
+- **Source + Node.js 22+** — Run `npm start` in the repository root. No `npm install` is required at runtime.
 
-控制台打开后，点 **开启声音 → 45 秒演示**。控制台、观众端和采集页只需启动一次。[部署与排错](DEPLOY.md)
+Once the control desk opens, click **开启声音** (Enable audio) → **45 秒演示** (45-second demo). The control desk, audience page and capture stage share one local server. [Deployment and troubleshooting (Chinese)](DEPLOY.md)
 
-## 观众发一句，画面怎么变？
+## How it works
 
-在模拟观众端发 `加入`，一只带你昵称的小熊就会走进客厅。发 `跳舞` 看双熊起舞，攒够 2,000 赞全队出发。在操场发 `领跑`，就能戴上皇冠站到队伍最前面。
+In the simulated audience page, send `加入` (join) and a bear wearing your nickname enters the living room. Send `跳舞` (dance) for a two-bear duet; reach 2,000 likes to move the whole crew onto the tulip track. On the track, send `领跑` (lead) to wear the crown at the front of the pack.
 
-| 双熊起舞 | 全员跑操 | 冲线合影 |
+| Two-bear duet | 33-runner track drill | Finish-line group photo |
 | :---: | :---: | :---: |
-| ![麦芽糖触发双熊跳舞，客厅里飘起爱心](docs/evidence/duet.png) | ![郁金香操场上有 33 名跑者，进度 58%](docs/evidence/run.png) | ![本场领队小团子戴上皇冠，合影倒计时](docs/evidence/finish.png) |
+| ![A viewer triggers the two-bear duet as hearts float across the living room](docs/evidence/duet.png) | ![33 runners sprint across the tulip track at 58% progress](docs/evidence/run.png) | ![The round leader wears the crown as the group photo countdown runs](docs/evidence/finish.png) |
 
-## 谁用得上？
+## Who is it for?
 
-- **主播想练开场，却凑不齐人。** 在观众端扮演来客，再点控制台的 **33 人集合**，试试多人同屏时的节奏。
-- **场控既要记点歌，又要盯转场。** 点歌自动排队，可置顶或移除。点赞达标自动去操场，歌曲接着播，合影 6 秒后回客厅。
-- **短视频创作者不想录进操作按钮。** 直接录制 1080 × 1920 的 WebM。控制台和桌面都不入镜，开启声音后只录台内音乐和音效。
+- **Streamers rehearsing an opening without a crowd.** Play a viewer in the audience tab, then click **33 人集合** (Gather 33) on the control desk to test pacing with a full screen.
+- **Stage managers juggling song queues and scene cues.** Song requests queue automatically and can be pinned or removed. Crossing the like goal switches to the track while music keeps playing, returning to the living room 6 seconds after the group photo.
+- **Short-video creators who want clean vertical footage.** Record 1080 × 1920 WebM directly from the capture stage. Control buttons and your desktop stay out of frame, and enabling audio records only stage music and effects.
 
-[![主播控制台实拍，左边预览竖屏，中间发弹幕、送礼和切场，右边管点歌与互动记录](docs/evidence/control.png)](docs/GUIDE.md)
+[![Host control desk showing the vertical stage preview on the left, chat/gift/scene triggers in the middle, and song queue and activity log on the right](docs/evidence/control.png)](docs/GUIDE.md)
 
-## 多人同跑测过吗？
+## Does it hold up with a full crowd?
 
-在一台 Windows x64 电脑上，同时打开控制台和采集页，**72 个模拟身份连续跑了 30 分钟，完成 39 场**。采集页平均 59.74 FPS，最长帧间隔 148.9 毫秒。数据仅代表这次本机测试。[查看结果与环境](docs/RESULTS.md) · [复测方法](docs/EVALUATION.md)
+On one Windows x64 machine running both the control desk and capture stage, **72 simulated identities ran continuously for 30 minutes across 39 rounds**. The capture stage averaged **59.74 FPS** with a longest frame gap of **148.9 ms**. Numbers describe that single local run. [Test results and environment](docs/RESULTS.md) · [How to re-run](docs/EVALUATION.md)
 
-[使用手册](docs/GUIDE.md) · [本机接口](docs/API.md) · [素材来源](docs/ART.md) · [版本下载](https://github.com/wind127/tulip-live/releases/tag/v1.0.0)
+[User guide (Chinese)](docs/GUIDE.md) · [Local API](docs/API.md) · [Asset credits](docs/ART.md) · [v1.0.0 release](https://github.com/wind127/tulip-live/releases/tag/v1.0.0)
