@@ -1,6 +1,6 @@
 {
   "name": "tulip-live",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "团团放送局 · 双熊客厅与郁金香跑操的本地互动直播台",
