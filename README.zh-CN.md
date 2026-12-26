@@ -4,7 +4,7 @@
 
 **开播前，去哪儿找 33 个人帮你彩排？**<br>互动主播、场控和短视频创作者用一台电脑，就能排练点歌和跑操，顺手录成竖屏短片。
 
-[![本地优先](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#观众发一句画面怎么变) [![在线试玩](https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/tulip-live/) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#手动启动任选一种) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#手动启动任选一种) [![Release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.0.0)
+[![本地优先](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#观众发一句画面怎么变) [![在线试玩](https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/tulip-live/) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#手动启动任选一种) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#手动启动任选一种) [![Release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.0.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
 
 <a href="https://wind127.github.io/tulip-live/">
   <picture>
