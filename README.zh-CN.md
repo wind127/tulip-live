@@ -1,10 +1,10 @@
 # 团团放送局
 
-[English](README.md) · **简体中文** · **[在线试玩](https://wind127.github.io/tulip-live/)** · **[Windows 版](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip)** · [离线试玩页](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html) · [50 秒演示](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
+[English](README.md) · **简体中文** · **[在线试玩](https://wind127.github.io/tulip-live/)** · **[Windows 版](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip)** · [离线试玩页](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html) · [50 秒演示](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
 
 **开播前，去哪儿找 33 个人帮你彩排？**<br>互动主播、场控和短视频创作者用一台电脑，就能排练点歌和跑操，顺手录成竖屏短片。
 
-[![本地优先](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#观众发一句画面怎么变) [![在线试玩](https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/tulip-live/) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#手动启动任选一种) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#手动启动任选一种) [![Release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.0.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
+[![本地优先](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#观众发一句画面怎么变) [![在线试玩](https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/tulip-live/) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#手动启动任选一种) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#手动启动任选一种) [![Release](https://img.shields.io/badge/release-v1.1.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.1.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
 
 <a href="https://wind127.github.io/tulip-live/">
   <picture>
@@ -15,7 +15,7 @@
 
 **先玩一轮**　直接打开[在线试玩](https://wind127.github.io/tulip-live/)（或下载[离线单文件页](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)）。填上昵称，点一首歌，带队跑操，保存一张有你名字的合影。
 
-试玩页和默认彩排使用本机模拟事件。源码版可通过 [DyHub 接入抖音直播](docs/DYHUB.md)，让观众发弹幕加入、点赞触发跑操、送礼触发动作。联动版默认断开，登录由 DyHub 管理。团团放送局不处理支付，也不负责推流。
+试玩页和默认彩排使用本机模拟事件。Windows 联动版和源码版可通过 [DyHub 接入抖音直播](docs/DYHUB.md)，让观众发弹幕加入、点赞触发跑操、送礼触发动作。联动版默认断开，登录由 DyHub 管理。团团放送局不处理支付，也不负责推流。
 
 ## 一键部署 Prompt
 
@@ -28,10 +28,10 @@ github.com/wind127/tulip-live
 
 ## 手动启动，任选一种
 
-- **Windows x64**　[下载免安装包（约 40 MB）](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip) → 完整解压 → 双击 `Start.cmd`。
+- **Windows x64**　[下载免安装包（约 47 MB）](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip) → 完整解压 → 双击 `Start.cmd`。在自动打开的「直播接入」里输入房间号或完整直播间网址。收礼物需要先在 DyHub 中登录。
 - **已有源码和 Node.js 22+**　在项目根目录运行 `npm start`，无需安装依赖。
 
-控制台打开后，点 **开启声音 → 45 秒演示**。控制台、观众端和采集页只需启动一次。[部署与排错](DEPLOY.md)
+如需彩排，关闭「直播接入」，点 **开启声音 → 45 秒演示**。控制台、观众端和采集页只需启动一次。[部署与排错](DEPLOY.md)
 
 ## 观众发一句，画面怎么变？
 
@@ -53,4 +53,4 @@ github.com/wind127/tulip-live
 
 在一台 Windows x64 电脑上，同时打开控制台和采集页，**72 个模拟身份连续跑了 30 分钟，完成 39 场**。采集页平均 59.74 FPS，最长帧间隔 148.9 毫秒。数据仅代表这次本机测试。[查看结果与环境](docs/RESULTS.md) · [复测方法](docs/EVALUATION.md)
 
-[使用手册](docs/GUIDE.md) · [本机接口](docs/API.md) · [素材来源](docs/ART.md) · [版本下载](https://github.com/wind127/tulip-live/releases/tag/v1.0.0)
+[使用手册](docs/GUIDE.md) · [本机接口](docs/API.md) · [素材来源](docs/ART.md) · [版本下载](https://github.com/wind127/tulip-live/releases/tag/v1.1.0)

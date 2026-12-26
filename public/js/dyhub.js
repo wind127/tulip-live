@@ -112,12 +112,15 @@ export function bindDyHub(client) {
   $('#dyhub-form').onsubmit = (e) => {
     e.preventDefault();
     if (connect.disabled || active) return;
-    const roomId = room.value.trim();
+    const raw = room.value.normalize('NFKC').trim();
+    const match = raw.match(/^https?:\/\/live\.douyin\.com\/([0-9]+)\/?(?:[?#].*)?$/i);
+    const roomId = match ? match[1] : raw;
     if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(roomId) || /^0+$/.test(roomId)) {
-      room.setCustomValidity('请填写有效房间号，以数字或英文字母开头，最多 64 位，不含网址');
+      room.setCustomValidity('请填写房间号或以 live.douyin.com 开头的完整直播间网址');
       room.reportValidity();
       return;
     }
+    room.value = roomId;
     update({ action: 'connect', roomId });
   };
   stop.onclick = () => update({ action: 'disconnect' });
@@ -127,4 +130,6 @@ export function bindDyHub(client) {
   client.addEventListener('connection', () => {
     if (client.connected) update();
   });
+  // Only reveal the input. A link must never start a capture or choose a room.
+  if (new URLSearchParams(location.search).has('live')) open.click();
 }

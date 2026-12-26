@@ -247,7 +247,7 @@ export async function startServer({
   return { url, room, close, instance };
 }
 
-function openDesk(url) {
+export function openDesk(url) {
   const [cmd, args] =
     process.platform === 'win32'
       ? ['rundll32.exe', ['url.dll,FileProtocolHandler', url]]

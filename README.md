@@ -1,10 +1,10 @@
 # Tulip Live · 团团放送局
 
-**English** · [简体中文](README.zh-CN.md) · **[Play online](https://wind127.github.io/tulip-live/)** · **[Windows x64](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip)** · [Offline HTML](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html) · [50s demo](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
+**English** · [简体中文](README.zh-CN.md) · **[Play online](https://wind127.github.io/tulip-live/)** · **[Windows x64](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip)** · [Offline HTML](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html) · [50s demo](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
 
 **Where do you find 33 viewers to rehearse before going live?**<br>Interactive streamers, stage managers and short-video creators can rehearse song requests, dancing bears and 33-runner drills on one PC, then record a clean vertical short.
 
-[![Local-first](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#how-it-works) [![Live Preview](https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/tulip-live/) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#manual-launch) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#manual-launch) [![Release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.0.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
+[![Local-first](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#how-it-works) [![Live Preview](https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/tulip-live/) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#manual-launch) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#manual-launch) [![Release](https://img.shields.io/badge/release-v1.1.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.1.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
 
 <a href="https://wind127.github.io/tulip-live/">
   <picture>
@@ -15,7 +15,7 @@
 
 **Try one round right in your browser.** Open the [online preview](https://wind127.github.io/tulip-live/) (or download the [offline HTML](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)). Enter a nickname, request a song, lead the track drill and save a group photo with your name.
 
-The preview and rehearsal mode use simulated events. The source version can also receive chats, likes and gifts from your own or an authorized Douyin room through [DyHub setup](docs/DYHUB.md). This optional integration starts disconnected. DyHub handles login separately. Tulip Live does not process payments or broadcast video.
+The preview and rehearsal mode use simulated events. The Windows bundle and source build can also receive chats, likes and gifts from your own or an authorized Douyin room through [DyHub setup](docs/DYHUB.md). This optional integration starts disconnected. DyHub handles login separately. Tulip Live does not process payments or broadcast video.
 
 ## One-prompt setup
 
@@ -27,7 +27,7 @@ Deploy and launch https://github.com/wind127/tulip-live locally following DEPLOY
 
 ## Manual launch
 
-- **Windows x64** — [Download the portable ZIP (~40 MB)](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-v1.0.0-win-x64.zip), extract all files and double-click `Start.cmd`.
+- **Windows x64** — [Download the portable ZIP (~47 MB)](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip), extract all files and double-click `Start.cmd`. Enter a room number or full live.douyin.com URL in **直播接入**. Sign in to DyHub locally for gifts. Close the dialog to rehearse offline.
 - **Source + Node.js 22+** — Run `npm start` in the repository root. No `npm install` is required at runtime.
 
 Once the control desk opens, click **开启声音** (Enable audio) → **45 秒演示** (45-second demo). The control desk, audience page and capture stage share one local server. [Deployment and troubleshooting (Chinese)](DEPLOY.md)
@@ -52,4 +52,4 @@ In the simulated audience page, send `加入` (join) and a bear wearing your nic
 
 On one Windows x64 machine running both the control desk and capture stage, **72 simulated identities ran continuously for 30 minutes across 39 rounds**. The capture stage averaged **59.74 FPS** with a longest frame gap of **148.9 ms**. Numbers describe that single local run. [Test results and environment](docs/RESULTS.md) · [How to re-run](docs/EVALUATION.md)
 
-[User guide (Chinese)](docs/GUIDE.md) · [Local API](docs/API.md) · [Asset credits](docs/ART.md) · [v1.0.0 release](https://github.com/wind127/tulip-live/releases/tag/v1.0.0)
+[User guide (Chinese)](docs/GUIDE.md) · [Local API](docs/API.md) · [Asset credits](docs/ART.md) · [v1.1.0 release](https://github.com/wind127/tulip-live/releases/tag/v1.1.0)
