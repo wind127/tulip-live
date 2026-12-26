@@ -15,7 +15,7 @@
 
 **先玩一轮**　直接打开[在线试玩](https://wind127.github.io/tulip-live/)（或下载[离线单文件页](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)）。填上昵称，点一首歌，带队跑操，保存一张有你名字的合影。
 
-观众、弹幕和礼物均在本机模拟。未接入抖音账号、支付或推流。
+试玩页和默认彩排使用本机模拟事件。源码版可通过 [DyHub 接入抖音直播](docs/DYHUB.md)，让观众发弹幕加入、点赞触发跑操、送礼触发动作。联动版默认断开，登录由 DyHub 管理。团团放送局不处理支付，也不负责推流。
 
 ## 一键部署 Prompt
 

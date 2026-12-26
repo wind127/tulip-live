@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { LiveRoom } from './src/engine.mjs';
+import { DyHubBridge } from './src/dyhub.mjs';
 import { Store, AUDIO_LIMIT, AUDIO_TYPE } from './src/library.mjs';
 import { ensure, InputError } from './src/inputs.mjs';
 import { ORIGINALS } from './public/js/catalog.js';
@@ -93,7 +94,13 @@ function file(req, res, path, mime, media = false) {
   stream.pipe(res);
 }
 
-export async function startServer({ port = 17321, dataDir = join(root, '.local'), samples = 9, clock } = {}) {
+export async function startServer({
+  port = 17321,
+  dataDir = join(root, '.local'),
+  samples = 9,
+  clock,
+  dyhubPort = 8757,
+} = {}) {
   const store = new Store(dataDir);
   const room = new LiveRoom({
     settings: store.settings,
@@ -103,6 +110,11 @@ export async function startServer({ port = 17321, dataDir = join(root, '.local')
     saveSettings: (value) => store.write('settings.json', value),
   });
   const instance = randomUUID();
+  const bridge = new DyHubBridge({
+    port: dyhubPort,
+    dataDir,
+    dispatch: (event) => room.dispatch(event, { live: true }),
+  });
   for (const warning of store.warnings) room.message('system', '本机存储', warning);
   const clients = new Set();
   let lastRev = -1,
@@ -140,7 +152,7 @@ export async function startServer({ port = 17321, dataDir = join(root, '.local')
       const url = new URL(req.url, site);
       const path = url.pathname;
       if (req.method === 'POST') {
-        if (path === '/api/event') {
+        if (path === '/api/event' || path === '/api/dyhub') {
           ensure(req.headers['content-type']?.split(';')[0] === 'application/json', '需要 JSON 格式', 415);
           const raw = await body(req, 16384);
           let input;
@@ -149,7 +161,7 @@ export async function startServer({ port = 17321, dataDir = join(root, '.local')
           } catch {
             throw new InputError('无法解析事件');
           }
-          const result = room.dispatch(input);
+          const result = path === '/api/dyhub' ? bridge.command(input) : room.dispatch(input);
           json(res, result);
           return;
         }
@@ -167,6 +179,10 @@ export async function startServer({ port = 17321, dataDir = join(root, '.local')
       ensure(req.method === 'GET' || req.method === 'HEAD', '不支持的请求方法', 405);
       if (path === '/api/health') {
         json(res, { ok: true, app: 'tulip-live', instance });
+        return;
+      }
+      if (path === '/api/dyhub') {
+        json(res, bridge.snapshot());
         return;
       }
       if (path === '/api/state') {
@@ -223,6 +239,7 @@ export async function startServer({ port = 17321, dataDir = join(root, '.local')
   const close = () =>
     new Promise((resolve) => {
       clearInterval(ticker);
+      bridge.close();
       for (const conn of clients) conn.end();
       http.close(() => resolve());
       http.closeAllConnections();
@@ -245,7 +262,12 @@ async function main() {
   const port = Number(process.env.PORT || 17321);
   ensure(Number.isInteger(port) && port >= 0 && port <= 65535, 'PORT 需要是 0–65535 的整数');
   const auto = process.argv.includes('--open');
-  const launch = (p) => startServer({ port: p, dataDir: process.env.TULIP_DATA_DIR || undefined });
+  const launch = (p) =>
+    startServer({
+      port: p,
+      dataDir: process.env.TULIP_DATA_DIR || undefined,
+      dyhubPort: Number(process.env.DYHUB_PORT || 8757),
+    });
   let app;
   try {
     app = await launch(port);

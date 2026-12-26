@@ -27,6 +27,8 @@ Send-TulipInteraction @{type = 'gift'; actor = $actor; gift = 'lead'}
 | 方法与路径 | 内容 |
 | --- | --- |
 | `GET /api/health` | 返回 `ok`、`app`、进程内该服务的 `instance`。实例改变表示已重启 |
+| `GET /api/dyhub` | [直播接入](DYHUB.md)的状态、房间号、端口、事件计数和最近一次错误 |
+| `POST /api/dyhub` | 发送 `{"action":"connect","roomId":"房间号"}` 订阅，或 `{"action":"disconnect"}` 停止接收。订阅可能触发 DyHub 连接真实房间 |
 | `GET /api/state` | 当前完整 JSON 快照，包括场景、成员、设置、队列、曲库和最新日志 |
 | `GET /api/stream` | Server-Sent Events。首次连接立即下发快照，后续合并微小时间间隔内的更新，无更新时约 2.5 秒一次心跳快照 |
 | `POST /api/event` | 单条 JSON 事件。必须用 `application/json`，UTF-8，最大 16 KiB |
@@ -119,4 +121,4 @@ Send-TulipInteraction @{type = 'gift'; actor = $actor; gift = 'lead'}
 
 音频由控制台读取元数据，使用 `POST /api/music?title=湖边&ext=wav&duration=18000` 导入。查询参数需使用 URL 编码。扩展名为小写 `wav`、`mp3`、`m4a`、`flac`、`ogg`。时长是 1,000 至 3,600,000 的整数毫秒。服务检查文件签名、标题、大小和重复内容，实际解码在浏览器中完成。成功返回 201 与 `track`。服务信任本机提供的时长，外部适配器须先检查文件可读性与时长。
 
-所有场景时间均为本场时钟上的毫秒值。客户端按 `state.now` 与本地单调时钟差值插值，暂停时停止推进。`rev` 随业务变化增长，心跳不会增加它。订阅传递完整快照，可能合并短时间内的多个事件。需要审计时请保存自己的输入与回执，不能靠快照恢复所有消息。未开放跨机器访问或第三方平台接入。
+所有场景时间均为本场时钟上的毫秒值。客户端按 `state.now` 与本地单调时钟差值插值，暂停时停止推进。`rev` 随业务变化增长，心跳不会增加它。订阅传递完整快照，可能合并短时间内的多个事件。需要审计时请保存自己的输入与回执，不能靠快照恢复所有消息。未开放跨机器访问。

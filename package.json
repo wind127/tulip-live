@@ -10,6 +10,9 @@
   "scripts": {
     "start": "node server.mjs --open",
     "serve": "node server.mjs",
+    "live": "node tools/live.mjs",
+    "live:stop": "node tools/live.mjs --stop",
+    "test:dyhub": "node tools/test-dyhub.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "node tools/check.mjs",
     "test:browser": "node tools/browser.mjs",

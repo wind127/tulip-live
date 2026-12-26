@@ -36,9 +36,21 @@
       <section class="monitor" aria-labelledby="preview-heading">
         <div class="monitor-title">
           <h2 id="preview-heading"><span class="pip"></span>直播预览</h2>
-          <button id="copy" class="plain" title="复制纯净画面地址">
-            <span data-icon="copy"></span>复制地址
-          </button>
+          <div class="row">
+            <button
+              type="button"
+              id="dyhub-open"
+              class="plain"
+              aria-haspopup="dialog"
+              aria-controls="dyhub-dialog"
+              title="接入抖音直播间互动"
+            >
+              <span data-icon="radio"></span><span id="dyhub-label">直播接入</span>
+            </button>
+            <button id="copy" class="plain" title="复制纯净画面地址">
+              <span data-icon="copy"></span>复制地址
+            </button>
+          </div>
         </div>
         <div class="viewport">
           <iframe id="preview" src="/stage?preview" title="竖屏直播预览" allow="fullscreen"></iframe>
@@ -171,6 +183,66 @@
         </section>
       </aside>
     </main>
+    <dialog id="dyhub-dialog" aria-labelledby="dyhub-title" aria-describedby="dyhub-guide">
+      <div class="dialog-head between">
+        <div class="row">
+          <h2 id="dyhub-title"><span data-icon="radio"></span>直播接入</h2>
+          <span id="dyhub-status" role="status" class="status">查询中</span>
+        </div>
+        <button type="button" data-close class="plain square" aria-label="关闭直播接入">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <label for="dyhub-room">抖音直播间号</label>
+      <form id="dyhub-form" class="comment-form">
+        <input
+          type="text"
+          id="dyhub-room"
+          placeholder="输入房间号"
+          required
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          autofocus
+        />
+        <button id="dyhub-connect" type="submit" class="primary" disabled>连接直播间</button>
+        <button id="dyhub-disconnect" type="button" class="danger" hidden>停止接收</button>
+      </form>
+      <p id="dyhub-error" class="danger" role="alert" hidden></p>
+      <p class="caption" id="dyhub-guide">
+        仅接入自己的直播间或已获授权的直播间。连接后，DyHub 会开始采集互动。接收礼物消息需要在 DyHub
+        中登录抖音。
+      </p>
+      <h3>互动消息（条）</h3>
+      <dl class="dyhub-counts num">
+        <div>
+          <dt>弹幕</dt>
+          <dd data-dyhub-count="chat">0</dd>
+        </div>
+        <div>
+          <dt>点赞</dt>
+          <dd data-dyhub-count="like">0</dd>
+        </div>
+        <div>
+          <dt>礼物</dt>
+          <dd data-dyhub-count="gift">0</dd>
+        </div>
+        <div>
+          <dt>忽略</dt>
+          <dd data-dyhub-count="ignored">0</dd>
+        </div>
+        <div>
+          <dt>失败</dt>
+          <dd data-dyhub-count="failed">0</dd>
+        </div>
+      </dl>
+      <p class="caption">
+        停止接收只会断开团团放送局。要停止采集，请前往
+        <a id="dyhub-link" target="_blank" rel="noopener noreferrer"
+          >DyHub 控制台<span data-icon="external-link"></span></a
+        >。
+      </p>
+    </dialog>
     <dialog id="preferences">
       <form method="dialog" id="pref-form">
         <div class="dialog-head between">

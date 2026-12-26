@@ -1,5 +1,7 @@
 # 本机部署
 
+需要接收抖音弹幕、点赞和礼物时，请按 [DyHub 联动部署](docs/DYHUB.md) 使用源码版。以下步骤用于独立彩排。
+
 只想体验互动？[下载试玩页](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)，用浏览器打开即可。要点歌、录制或采集画面，请启动完整版。
 
 ## 一键部署 Prompt

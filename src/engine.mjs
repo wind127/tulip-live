@@ -82,6 +82,10 @@ function tag(req) {
 
 // Only the service clock moves the world forward. No animation timer may mutate it.
 export class LiveRoom {
+  // Only actual samples and live arrivals can rotate. Insertion order tracks activity
+  // even while paused, without exposing origins or timestamps in room snapshots.
+  #rotating = new Map();
+
   constructor({
     clock = () => performance.now(),
     settings = {},
@@ -106,7 +110,10 @@ export class LiveRoom {
   fill(count) {
     for (let i = 0; this.s.people.length < Math.min(CAPACITY, count); i++) {
       const actor = demoActor(i);
-      if (!this.find(actor.id)) this.s.people.push(guest(actor, this.s.people.length, this.s.now - 2000));
+      if (this.find(actor.id)) continue;
+      const p = guest(actor, this.s.people.length, this.s.now - 2000);
+      this.s.people.push(p);
+      this.#rotating.set(p.id, p);
     }
   }
   find(id) {
@@ -125,19 +132,33 @@ export class LiveRoom {
     s.effects.push({ key: ++this.sequence, kind, actor, start: s.now, end: s.now + duration, ...extra });
     if (s.effects.length > 24) s.effects.shift();
   }
-  commitActor(actor) {
+  #makeRoom() {
+    const s = this.s;
+    if (s.tour) return;
+    for (const p of this.#rotating.values()) {
+      if (p.tickets || p.id === s.leader || p.id === s.hanger?.actor) continue;
+      this.#rotating.delete(p.id);
+      s.people.splice(p.order, 1);
+      for (let i = p.order; i < s.people.length; i++) s.people[i].order = i;
+      s.effects = s.effects.filter((e) => e.actor !== p.id && e.target !== p.id);
+      return;
+    }
+  }
+  commitActor(actor, live) {
     const s = this.s;
     let p = this.find(actor.id);
     if (!p) {
+      if (live && s.people.length === CAPACITY) this.#makeRoom();
       ensure(s.people.length < CAPACITY, '本场已满 ' + CAPACITY + ' 人', 409);
       p = guest(actor, s.people.length, s.now);
       s.people.push(p);
+      if (live) this.#rotating.set(p.id, p);
       this.effect('join', p.id, { name: p.name });
     } else p.name = actor.name;
     s.focus = p.id;
     return p;
   }
-  dispatch(input) {
+  dispatch(input, { live = false } = {}) {
     this.advance();
     const req = validate(input);
     const signature = req.id ? tag(req) : '';
@@ -146,7 +167,12 @@ export class LiveRoom {
       ensure(hit.signature === signature, '消息 ID 已被其他内容使用', 409);
       return { ...hit.result, duplicate: true };
     }
-    const row = this.apply(req);
+    const row = this.apply(req, live === true);
+    const p = this.#rotating.get(req.actor?.id);
+    if (p) {
+      this.#rotating.delete(p.id);
+      this.#rotating.set(p.id, p);
+    }
     const result = { ok: true, rev: this.s.rev, text: row.text, key: row.key };
     if (req.id) {
       this.receipts.set(req.id, { signature, result });
@@ -154,7 +180,7 @@ export class LiveRoom {
     }
     return result;
   }
-  apply(req) {
+  apply(req, live = false) {
     const s = this.s;
     const { type, actor } = req;
     if (type === 'settings') {
@@ -181,7 +207,7 @@ export class LiveRoom {
     }
     if (type === 'join' || (type === 'comment' && /^(加入|报到|上车|跑操|入队)$/.test(req.text))) {
       const existed = this.find(actor.id);
-      const p = this.commitActor(actor);
+      const p = this.commitActor(actor, live);
       if (existed) this.effect('wave', p.id);
       return this.message(
         'join',
@@ -199,21 +225,21 @@ export class LiveRoom {
         const p = this.find(actor.id);
         ensure(!s.settings.ticket || p?.tickets > 0, '请先送一张模拟人气票', 409);
         this.checkQueue();
-        const who = this.commitActor(actor);
+        const who = this.commitActor(actor, live);
         if (s.settings.ticket) who.tickets--;
         return this.queue(track, who.name, who.id);
       }
       if (req.text === '加油') {
-        const p = this.commitActor(actor);
+        const p = this.commitActor(actor, live);
         p.cheers++;
         this.effect('cheer', p.id, { name: p.name });
         return this.message('comment', p.name, '为全队加油', { actor: p.id });
       }
       const gift = KEYWORDS.get(req.text);
-      if (gift) return this.trigger(this.commitActor(actor), gift, 'comment');
+      if (gift) return this.trigger(this.commitActor(actor, live), gift, 'comment');
       return this.message('comment', actor.name, req.text, { actor: actor.id, chat: true });
     }
-    return this.trigger(this.commitActor(actor), req.gift, 'gift');
+    return this.trigger(this.commitActor(actor, live), req.gift, 'gift');
   }
   trigger(p, key, kind) {
     const s = this.s;
@@ -332,6 +358,7 @@ export class LiveRoom {
       case 'clear': {
         const old = this.s;
         this.s = { ...base(old.settings, old.library), rev: old.rev };
+        this.#rotating.clear();
         this.steps = [];
         return this.message('system', name, '新场次已就绪');
       }

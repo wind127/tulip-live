@@ -379,6 +379,7 @@ export async function browserTest() {
           for (const [button, dialog, key] of [
             ['settings', 'preferences', 'Enter'],
             ['identity', 'picker', 'Space'],
+            ['dyhub-open', 'dyhub-dialog', 'Enter'],
           ]) {
             await desk.focus('#' + button);
             await desk.keyboard.press(key);

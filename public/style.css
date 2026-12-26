@@ -586,6 +586,23 @@ input[type='checkbox'] {
   padding-inline: 8px;
 }
 
+.monitor-title .row {
+  gap: 2px;
+}
+
+#dyhub-open {
+  color: #aff5d1;
+}
+
+#dyhub-open[data-status='live'] {
+  color: var(--deep);
+  background: #aff5d1;
+}
+
+#dyhub-open:is([data-status='reconnecting'], [data-status='closed'], [data-status='error']) {
+  color: #ffda9c;
+}
+
 .monitor-foot {
   font-size: 11.5px;
   color: #cde3db;
@@ -1478,6 +1495,71 @@ dialog::backdrop {
   margin-bottom: 18px;
 }
 
+#dyhub-dialog label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+#dyhub-form {
+  margin-top: 8px;
+}
+
+#dyhub-status:is([data-status='idle'], [data-status='stopped']) {
+  color: var(--muted);
+  background: var(--surface-subtle);
+  border-color: var(--line);
+}
+
+#dyhub-error {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#dyhub-dialog h3 {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.dyhub-counts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 10px 0 16px;
+  padding: 12px 0;
+  border-radius: var(--radius-pad);
+  color: var(--muted);
+  background: var(--surface-subtle);
+  font-size: 12px;
+  text-align: center;
+}
+
+.dyhub-counts div + div {
+  border-left: 1px solid var(--line);
+}
+
+.dyhub-counts dd {
+  color: var(--deep);
+  font-size: 16px;
+  font-weight: 650;
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+#dyhub-link {
+  color: var(--green);
+  font-weight: 600;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+#dyhub-link .icon {
+  display: inline-block;
+  margin-left: 3px;
+  width: 13px;
+  height: 13px;
+}
+
 .fields {
   display: grid;
   grid-template-columns: 1fr 1.3fr 1fr;
@@ -1898,6 +1980,13 @@ dialog p {
 }
 
 @media (max-width: 385px) {
+  .monitor-title .plain,
+  #dyhub-form button {
+    padding-inline: 6px;
+  }
+  .dyhub-counts dd {
+    font-size: 14px;
+  }
   .brand img,
   .stage-link .icon,
   .scene-actions .icon,

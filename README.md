@@ -15,7 +15,7 @@
 
 **Try one round right in your browser.** Open the [online preview](https://wind127.github.io/tulip-live/) (or download the [offline HTML](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)). Enter a nickname, request a song, lead the track drill and save a group photo with your name.
 
-All viewers, chat messages and gifts are simulated locally. Tulip Live does not connect to Douyin accounts, payments or live-streaming relays. The UI and chat triggers are in Simplified Chinese.
+The preview and rehearsal mode use simulated events. The source version can also receive chats, likes and gifts from your own or an authorized Douyin room through [DyHub setup](docs/DYHUB.md). This optional integration starts disconnected. DyHub handles login separately. Tulip Live does not process payments or broadcast video.
 
 ## One-prompt setup
 

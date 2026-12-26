@@ -3,6 +3,7 @@ import { OPTIONS, SCENES, mmss, raceStatus, elapsedOf } from './catalog.js';
 import { giftSrc } from './gifts.js';
 import { Sound, uploadSong } from './sound.js';
 import { bindRecorder } from './recorder.js';
+import { bindDyHub } from './dyhub.js';
 import {
   $,
   $$,
@@ -24,6 +25,7 @@ const client = new RoomClient();
 const sound = new Sound(client, (msg) => notify(msg, true));
 bindRecorder(sound);
 monitor(client);
+bindDyHub(client);
 const send = messenger(client);
 const control = (action, more = {}) => send({ type: 'control', action, ...more });
 const music = (action, more = {}) => send({ type: 'music', action, ...more });
