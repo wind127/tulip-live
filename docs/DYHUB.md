@@ -8,6 +8,12 @@
 
 重复启动同一目录会复用服务。端口被占用时会自动换端口，请以启动窗口与控制台内的链接为准。结束前先保存录像，双击 `Stop.cmd` 退出这份联动服务。升级请解压到新目录，勿转发使用后的账号目录。
 
+### 桌面快捷方式
+
+双击免安装目录里的 `Create-Desktop-Shortcut.cmd`，即可在当前用户桌面创建 **Tulip Live + DyHub**。以后双击双熊图标就会启动两项服务并打开「直播接入」。移动免安装目录后，请在新位置重新运行创建脚本。重复运行不会复制相同的快捷方式，同名的其他快捷方式会保留，新建的名称会带编号。
+
+已发布的 v1.1.0 ZIP 不含这两个新增文件。可分别下载[创建脚本](https://raw.githubusercontent.com/wind127/tulip-live/main/tools/portable/Create-Desktop-Shortcut.cmd)和[双熊图标](https://raw.githubusercontent.com/wind127/tulip-live/main/tools/portable/Tulip-Live.ico)，按原名放到免安装版的 `Start.cmd` 旁，再运行脚本。请勿放进源码根目录。快捷方式包含本机路径，请只在自己的电脑上使用。
+
 ## 源码启动与通用操作
 
 1. Windows 双击源码目录的 `Start-Live.cmd`，或在该目录运行 `npm run live`。看到两个本机地址后，打开[主播控制台](http://127.0.0.1:17321/)。联动版从空场开始。只想彩排可继续用原来的 `Start.cmd`。

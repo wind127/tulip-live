@@ -52,7 +52,8 @@ for (const [file, hash] of [
   assert.equal(sha256(content), hash, '请使用 Node.js ' + nodeVersion + ' Windows x64 原版文件');
   add('runtime/' + file, content);
 }
-for (const file of ['Start.cmd', 'Stop.cmd', 'README.txt']) {
+addFile('Tulip-Live.ico', 'tools/portable/Tulip-Live.ico');
+for (const file of ['Start.cmd', 'Stop.cmd', 'Create-Desktop-Shortcut.cmd', 'README.txt']) {
   const text = readFileSync('tools/portable/' + file, 'utf8').replace(/\r?\n/g, '\r\n');
   add(file, (file.endsWith('.txt') ? '\ufeff' : '') + text);
 }

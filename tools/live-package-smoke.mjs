@@ -8,6 +8,7 @@ import {
   mkdirSync,
   mkdtempSync,
   openSync,
+  readdirSync,
   readFileSync,
   writeFileSync,
 } from 'node:fs';
@@ -49,6 +50,7 @@ function extract() {
     assert.doesNotMatch(name, /[\\:\x00-\x1f]|[. ](?:\/|$)/);
     assert.doesNotMatch(name, /\/(?:\.git|\.local|\.tmp|\.env[^/]*|browser-profile)(?:\/|$)|\.log$/i);
     assert.doesNotMatch(name, /^Tulip-Live\/(?:dyhub\/|tulip-live\/)?data\//i);
+    assert.doesNotMatch(name, /\.lnk$/i, '禁止打包含本机路径的快捷方式');
     if (name.endsWith('/')) continue;
     const dest = resolve(work, name);
     assert.ok(dest.startsWith(root + sep));
@@ -112,10 +114,10 @@ Object.assign(env, {
 });
 if (process.env.DYHUB_CHROME) env.DYHUB_CHROME = process.env.DYHUB_CHROME;
 
-function launch(name) {
+function launch(name, option = '--headless') {
   const test = name === 'test-dyhub.mjs';
   const exe = test ? runtime : join(system, 'cmd.exe');
-  const args = test ? [join(desk, 'tools', name)] : ['/d', '/c', name, '--headless'];
+  const args = test ? [join(desk, 'tools', name)] : ['/d', '/c', name, option];
   const fd = openSync(join(work, name + '.log'), 'a');
   try {
     const child = spawn(exe, args, { cwd: root, env, windowsHide: true, stdio: ['ignore', fd, fd] });
@@ -146,6 +148,17 @@ async function get(port, path) {
 const json = async (port, path) => (await get(port, path)).json();
 const health = () => json(port, '/api/health');
 const record = () => JSON.parse(readFileSync(stateFile, 'utf8'));
+// The original v1.1.0 archive predates the shortcut tool. Always keep test links off the desktop.
+const shortcutTool = 'Create-Desktop-Shortcut.cmd';
+const hasTool = existsSync(join(root, shortcutTool));
+assert.equal(hasTool, existsSync(join(root, 'Tulip-Live.ico')));
+if (hasTool) {
+  await exited(launch(shortcutTool, '--local'), '创建快捷方式');
+  await exited(launch(shortcutTool, '--local'), '复用快捷方式');
+  const links = readdirSync(root).filter((name) => /\.lnk$/i.test(name));
+  assert.deepEqual(links, ['Tulip Live + DyHub.lnk']);
+  assert.ok(!existsSync(stateFile), '创建快捷方式不应启动直播');
+}
 const first = launch('Start.cmd');
 try {
   await until(
