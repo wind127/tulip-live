@@ -1,10 +1,8 @@
 # Tulip Live · 团团放送局
 
-**English** · [简体中文](README.zh-CN.md) · **[Play online](https://wind127.github.io/tulip-live/)** · **[Windows x64](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip)** · [Offline HTML](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html) · [50s demo](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
+**English** · [简体中文](README.zh-CN.md) · **[Try a rehearsal](https://wind127.github.io/tulip-live/)** · [50-second video](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4) · [Quick start](#quick-start) · [Windows x64](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip)
 
-**Where do you find 33 viewers to rehearse before going live?**<br>Interactive streamers, stage managers and short-video creators can rehearse song requests, dancing bears and 33-runner drills on one PC, then record a clean vertical short.
-
-[![Local-first](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#how-it-works) [![Live Preview](https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/tulip-live/) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#manual-launch) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#manual-launch) [![Release](https://img.shields.io/badge/release-v1.1.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.1.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
+**How do you rehearse a live show for 33 people when only you are online?** Streamers and stage managers can simulate a crowd on one PC, cue a duet, lead a track drill and record a vertical video with the controls out of frame.
 
 <a href="https://wind127.github.io/tulip-live/">
   <picture>
@@ -13,28 +11,35 @@
   </picture>
 </a>
 
-**Try one round right in your browser.** Open the [online preview](https://wind127.github.io/tulip-live/) (or download the [offline HTML](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)). Enter a nickname, request a song, lead the track drill and save a group photo with your name.
+## Quick start
 
-The preview and rehearsal mode use simulated events. The Windows bundle and source build can also receive chats, likes and gifts from your own or an authorized Douyin room through [DyHub setup](docs/DYHUB.md). This optional integration starts disconnected. DyHub handles login separately. Tulip Live does not process payments or broadcast video.
-
-## One-prompt setup
-
-Give this prompt to an AI assistant that can run commands on your PC.
+**One-line setup prompt** for a local AI assistant
 
 ```text
-Deploy and launch https://github.com/wind127/tulip-live locally following DEPLOY.md.
+Run https://github.com/wind127/tulip-live locally in rehearsal mode, verify /api/health and return the control desk URL.
 ```
 
-## Manual launch
+[Try the browser preview](https://wind127.github.io/tulip-live/) or open the [offline HTML](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html). Enter a nickname and click **发送「加入」** to see your bear onstage. The interface is in Chinese.
 
-- **Windows x64** — [Download the portable ZIP (~47 MB)](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip), extract all files and double-click `Start.cmd`. Enter a room number or full live.douyin.com URL in **直播接入**. Sign in to DyHub locally for gifts. Close the dialog to rehearse offline.
-- **Source + Node.js 22+** — Run `npm start` in the repository root. No `npm install` is required at runtime.
+**Full rehearsal studio** · With Git and Node.js 22+, run the following commands. No npm install required.
 
-Once the control desk opens, click **开启声音** (Enable audio) → **45 秒演示** (45-second demo). The control desk, audience page and capture stage share one local server. [Deployment and troubleshooting (Chinese)](DEPLOY.md)
+```sh
+git clone --depth 1 https://github.com/wind127/tulip-live.git
+cd tulip-live
+node server.mjs
+```
+
+Open the [control desk](http://127.0.0.1:17321/) at the address printed in the terminal. Close **直播接入** (Live connection) and look for **本机已连接** (Connected locally). Choose **开启声音 → 45 秒演示** for a demo. Save recordings before stopping with Ctrl+C.
+
+## Windows and live chat
+
+[Download the Windows x64 ZIP](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip), [verify the checksum](https://github.com/wind127/tulip-live/releases/download/v1.1.0/SHA256SUMS), extract it fully and double-click `Start.cmd`. [Deployment and troubleshooting](DEPLOY.md)
+
+Rehearsals use simulated events. To receive chat, likes and gifts from your own or an authorized Douyin room, [configure DyHub](docs/DYHUB.md). It starts disconnected and handles sign-in separately. Tulip Live does not handle payments or broadcast video.
 
 ## How it works
 
-In the simulated audience page, send `加入` (join) and a bear wearing your nickname enters the living room. Send `跳舞` (dance) for a two-bear duet; reach 2,000 likes to move the whole crew onto the tulip track. On the track, send `领跑` (lead) to wear the crown at the front of the pack.
+In the simulated audience page, send `加入` (join) and a bear wearing your nickname enters the living room. Send `跳舞` (dance) for a two-bear duet. Reach 2,000 likes to move the whole crew onto the tulip track. On the track, send `领跑` (lead) to wear the crown at the front of the pack.
 
 | Two-bear duet | 33-runner track drill | Finish-line group photo |
 | :---: | :---: | :---: |

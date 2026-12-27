@@ -1,10 +1,8 @@
-# 团团放送局
+# 团团放送局 · Tulip Live
 
-[English](README.md) · **简体中文** · **[在线试玩](https://wind127.github.io/tulip-live/)** · **[Windows 版](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip)** · [离线试玩页](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html) · [50 秒演示](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4)
+[English](README.md) · **简体中文** · **[在线彩排](https://wind127.github.io/tulip-live/)** · [50 秒演示](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-demo.mp4) · [快速开始](#快速开始) · [Windows 版](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip)
 
-**开播前，去哪儿找 33 个人帮你彩排？**<br>互动主播、场控和短视频创作者用一台电脑，就能排练点歌和跑操，顺手录成竖屏短片。
-
-[![本地优先](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square)](#观众发一句画面怎么变) [![在线试玩](https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square)](https://wind127.github.io/tulip-live/) [![Node.js 22+](https://img.shields.io/badge/node.js-22%2B-3265bc?style=flat-square)](#手动启动任选一种) [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square)](#手动启动任选一种) [![Release](https://img.shields.io/badge/release-v1.1.0-2b7a4b?style=flat-square)](https://github.com/wind127/tulip-live/releases/tag/v1.1.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
+**开播前，去哪儿找 33 个人帮你彩排？** 主播和场控用一台电脑就能模拟观众点歌、触发双熊跳舞、带队跑操。想把最热闹的一段剪成短视频，可以直接录下不带操作按钮的竖屏画面。
 
 <a href="https://wind127.github.io/tulip-live/">
   <picture>
@@ -13,25 +11,31 @@
   </picture>
 </a>
 
-**先玩一轮**　直接打开[在线试玩](https://wind127.github.io/tulip-live/)（或下载[离线单文件页](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)）。填上昵称，点一首歌，带队跑操，保存一张有你名字的合影。
+## 快速开始
 
-试玩页和默认彩排使用本机模拟事件。Windows 联动版和源码版可通过 [DyHub 接入抖音直播](docs/DYHUB.md)，让观众发弹幕加入、点赞触发跑操、送礼触发动作。联动版默认断开，登录由 DyHub 管理。团团放送局不处理支付，也不负责推流。
-
-## 一键部署 Prompt
-
-复制给能访问本机和仓库的 AI 助手。
+**一键部署 Prompt**　复制给本机 AI 助手。
 
 ```text
-github.com/wind127/tulip-live
-按 DEPLOY.md 在本机部署并启动。
+在本机启动 https://github.com/wind127/tulip-live 的彩排模式，验证 /api/health 后给我控制台地址。
 ```
 
-## 手动启动，任选一种
+[打开在线试玩](https://wind127.github.io/tulip-live/)或下载[离线试玩页](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)。填好昵称，点「发送『加入』」，就能看到带着你名字的小熊上场。
 
-- **Windows x64**　[下载免安装包（约 47 MB）](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip) → 完整解压 → 双击 `Start.cmd`。在自动打开的「直播接入」里输入房间号或完整直播间网址。收礼物需要先在 DyHub 中登录。
-- **已有源码和 Node.js 22+**　在项目根目录运行 `npm start`，无需安装依赖。
+**完整彩排台**　准备 Git 和 Node.js 22 或更高版本，无需安装 npm 依赖。
 
-如需彩排，关闭「直播接入」，点 **开启声音 → 45 秒演示**。控制台、观众端和采集页只需启动一次。[部署与排错](DEPLOY.md)
+```sh
+git clone --depth 1 https://github.com/wind127/tulip-live.git
+cd tulip-live
+node server.mjs
+```
+
+按终端显示的地址打开[控制台](http://127.0.0.1:17321/)，关闭「直播接入」。看到「本机已连接」，点「开启声音 → 45 秒演示」。先保存录像，再按 Ctrl+C 停止。
+
+## Windows 便携版与直播接入
+
+[下载 Windows x64 免安装包](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip)，[核对校验和](https://github.com/wind127/tulip-live/releases/download/v1.1.0/SHA256SUMS)，完整解压后双击 `Start.cmd`。[部署与排错](DEPLOY.md)
+
+默认彩排使用模拟事件。要接收本人或已获授权的抖音直播间弹幕、点赞或礼物，请[配置 DyHub](docs/DYHUB.md)。联动默认断开，登录由 DyHub 管理。团团放送局不处理支付，也不负责推流。
 
 ## 观众发一句，画面怎么变？
 
