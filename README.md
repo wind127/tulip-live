@@ -31,6 +31,8 @@ node server.mjs
 
 Open the [control desk](http://127.0.0.1:17321/) at the address printed in the terminal. Close **直播接入** (Live connection) and look for **本机已连接** (Connected locally). Choose **开启声音 → 45 秒演示** for a demo. Save recordings before stopping with Ctrl+C.
 
+With the current source, open [Audience in English](http://127.0.0.1:17321/audience?lang=en) or [简体中文](http://127.0.0.1:17321/audience?lang=zh). Replace the port if needed. English browsers get English controls by default. **Dance**, **Lead** and **Song** keep the Chinese commands. The stage, event receipts, gift names and song titles stay in Chinese. The preview and earlier downloads are unchanged.
+
 ## Windows and live chat
 
 [Download the Windows x64 ZIP](https://github.com/wind127/tulip-live/releases/download/v1.1.0/Tulip-Live-v1.1.0-win-x64.zip), [verify the checksum](https://github.com/wind127/tulip-live/releases/download/v1.1.0/SHA256SUMS), extract it fully and double-click `Start.cmd`. [Deployment and troubleshooting](DEPLOY.md)
@@ -57,4 +59,4 @@ In the simulated audience page, send `加入` (join) and a bear wearing your nic
 
 On one Windows x64 machine running both the control desk and capture stage, **72 simulated identities ran continuously for 30 minutes across 39 rounds**. The capture stage averaged **59.74 FPS** with a longest frame gap of **148.9 ms**. Numbers describe that single local run. [Test results and environment](docs/RESULTS.md) · [How to re-run](docs/EVALUATION.md)
 
-[User guide (Chinese)](docs/GUIDE.md) · [Local API](docs/API.md) · [Asset credits](docs/ART.md) · [v1.1.0 release](https://github.com/wind127/tulip-live/releases/tag/v1.1.0)
+[User guide (Chinese)](docs/GUIDE.md) · [Local API example (English)](docs/API.en.md) · [Full API reference (Chinese)](docs/API.md) · [Asset credits](docs/ART.md) · [v1.1.0 release](https://github.com/wind127/tulip-live/releases/tag/v1.1.0)

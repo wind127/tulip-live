@@ -57,4 +57,6 @@ node server.mjs
 
 在一台 Windows x64 电脑上，同时打开控制台和采集页，**72 个模拟身份连续跑了 30 分钟，完成 39 场**。采集页平均 59.74 FPS，最长帧间隔 148.9 毫秒。数据仅代表这次本机测试。[查看结果与环境](docs/RESULTS.md) · [复测方法](docs/EVALUATION.md)
 
-[使用手册](docs/GUIDE.md) · [本机接口](docs/API.md) · [素材来源](docs/ART.md) · [版本下载](https://github.com/wind127/tulip-live/releases/tag/v1.1.0)
+用当前源码启动后，打开[中文观众页](http://127.0.0.1:17321/audience?lang=zh)或[英文观众页](http://127.0.0.1:17321/audience?lang=en)，端口以终端为准。英文浏览器默认显示英文按钮，快捷指令仍使用「跳舞」「领跑」「点歌」等中文口令。舞台、事件回执、礼物名和歌名保留原文。试玩页和旧版下载包不变。
+
+[使用手册](docs/GUIDE.md) · [本机接口（中文）](docs/API.md) · [英文调用示例](docs/API.en.md) · [素材来源](docs/ART.md) · [版本下载](https://github.com/wind127/tulip-live/releases/tag/v1.1.0)

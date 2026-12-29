@@ -112,7 +112,7 @@ export function messenger(client) {
     }
   };
 }
-export function bindComment(send) {
+export function bindComment(send, english = false) {
   const input = $('#comment');
   $('#comment-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -128,7 +128,7 @@ export function bindComment(send) {
       if (text === '点歌') {
         input.value = '点歌 ';
         input.focus();
-        notify('输入歌名后发送，或从歌单选择');
+        notify(english ? 'Add a song title or choose from the list.' : '输入歌名后发送，或从歌单选择');
       } else send(text);
     }),
   );
