@@ -172,16 +172,26 @@ $('#expand').onclick = async () => {
   }
 };
 $('#save').onclick = async () => {
-  if (!state()) return;
-  const [{ loadArt }, { createRenderer }] = await Promise.all([import('./gifts.js'), import('./render.js')]);
-  const c = tag('canvas'),
-    render = createRenderer(c, await loadArt());
-  render(state(), client.now());
-  c.toBlob((blob) => {
+  const snapshot = state();
+  if (!snapshot) return;
+  const time = client.now();
+  const button = $('#save');
+  button.disabled = true;
+  try {
+    const [{ loadArt }, { createRenderer }] = await Promise.all([import('./gifts.js'), import('./render.js')]);
+    const c = tag('canvas'),
+      render = createRenderer(c, await loadArt());
+    render(snapshot, time);
+    const blob = await new Promise((resolve) => c.toBlob(resolve));
+    if (!blob) throw new Error('PNG encoding failed');
     const url = URL.createObjectURL(blob);
-    download('团团放送局-' + Date.now() + '.png', url);
     setTimeout(() => URL.revokeObjectURL(url), 30000);
-  });
+    download('团团放送局-' + Date.now() + '.png', url);
+  } catch {
+    notify('截图失败，请重试或使用纯净画面截图', true);
+  } finally {
+    button.disabled = false;
+  }
 };
 $('#export').onclick = () => {
   if (!state()) return;

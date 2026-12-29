@@ -292,6 +292,15 @@ export async function browserTest() {
           await stage.waitForSelector('canvas[data-scene="room"]');
         });
         await run('画面截图与本场记录可导出，分辨率正确', async () => {
+          await desk.evaluate(() => {
+            const original = HTMLCanvasElement.prototype.toBlob;
+            HTMLCanvasElement.prototype.toBlob = function (callback) {
+              HTMLCanvasElement.prototype.toBlob = original;
+              callback(null);
+            };
+          });
+          await desk.click('#save');
+          await desk.getByText('截图失败，请重试或使用纯净画面截图').waitFor();
           const [image] = await Promise.all([desk.waitForEvent('download'), desk.click('#save')]);
           const { readFileSync } = await import('node:fs');
           const png = readFileSync(await image.path());
