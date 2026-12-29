@@ -16,7 +16,7 @@
 **One-line setup prompt** for a local AI assistant
 
 ```text
-Run https://github.com/wind127/tulip-live locally in rehearsal mode, verify /api/health and return the control desk URL.
+Run https://github.com/wind127/tulip-live in local rehearsal mode without connecting a live room, verify that /api/health on the printed port identifies tulip-live with ok set to true and return the control desk URL on that port.
 ```
 
 [Try the browser preview](https://wind127.github.io/tulip-live/) or open the [offline HTML](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html). Enter a nickname and click **发送「加入」** to see your bear onstage. The interface is in Chinese.
@@ -29,7 +29,9 @@ cd tulip-live
 node server.mjs
 ```
 
-Open the [control desk](http://127.0.0.1:17321/) at the address printed in the terminal. Close **直播接入** (Live connection) and look for **本机已连接** (Connected locally). Choose **开启声音 → 45 秒演示** for a demo. Save recordings before stopping with Ctrl+C.
+1. **Check the service.** Use the port printed in the terminal for every link below. At the default port, [open /api/health](http://127.0.0.1:17321/api/health). Expect HTTP 200 with `"ok": true` and `"app": "tulip-live"`.
+2. **Check the desk.** Open the [control desk](http://127.0.0.1:17321/), close **直播接入** (Live connection) and look for **本机已连接** (Connected locally). You can rehearse without connecting a live room.
+3. **Optional rehearsal.** Choose **开启声音 → 45 秒演示**. Save recordings before stopping with Ctrl+C.
 
 With the current source, open [Audience in English](http://127.0.0.1:17321/audience?lang=en) or [简体中文](http://127.0.0.1:17321/audience?lang=zh). Replace the port if needed. English browsers get English controls by default. **Dance**, **Lead** and **Song** keep the Chinese commands. The stage, event receipts, gift names and song titles stay in Chinese. The preview and earlier downloads are unchanged.
 

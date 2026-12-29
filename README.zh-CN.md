@@ -16,7 +16,7 @@
 **一键部署 Prompt**　复制给本机 AI 助手。
 
 ```text
-在本机启动 https://github.com/wind127/tulip-live 的彩排模式，验证 /api/health 后给我控制台地址。
+请在本机运行 https://github.com/wind127/tulip-live 的彩排模式，不接入直播间，按终端显示的端口检查 /api/health 中的 app 为 tulip-live 且 ok 为 true，返回同一端口的控制台地址。
 ```
 
 [打开在线试玩](https://wind127.github.io/tulip-live/)或下载[离线试玩页](https://github.com/wind127/tulip-live/releases/download/v1.0.0/Tulip-Live-preview.html)。填好昵称，点「发送『加入』」，就能看到带着你名字的小熊上场。
@@ -29,7 +29,11 @@ cd tulip-live
 node server.mjs
 ```
 
-按终端显示的地址打开[控制台](http://127.0.0.1:17321/)，关闭「直播接入」。看到「本机已连接」，点「开启声音 → 45 秒演示」。先保存录像，再按 Ctrl+C 停止。
+1. **检查服务。** 以下链接都用终端显示的实际端口。默认端口下打开[健康检查](http://127.0.0.1:17321/api/health)，应返回 HTTP 200，包含 `"ok": true` 和 `"app": "tulip-live"`。
+2. **检查控制台。** 打开[控制台](http://127.0.0.1:17321/)，关闭「直播接入」，确认出现「本机已连接」。彩排无需接入直播间。
+3. **可选彩排。** 点「开启声音 → 45 秒演示」。先保存录像，再按 Ctrl+C 停止。
+
+使用当前源码时，可打开[英文观众端](http://127.0.0.1:17321/audience?lang=en)或[中文观众端](http://127.0.0.1:17321/audience?lang=zh)。英文浏览器默认使用英文控件，**Dance**、**Lead** 和 **Song** 仍发送中文口令。舞台、事件回执、礼物和歌名保留中文。在线试玩和旧版下载不受影响。
 
 ## Windows 便携版与直播接入
 
